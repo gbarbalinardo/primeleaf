@@ -135,6 +135,108 @@ def bootstrap_criticality(dps: int = 30) -> Dict[str, object]:
         }
 
 
+def delange_asymptotics(dps: int = 25) -> Dict[str, object]:
+    """Leading Delange Tauberian constants for sum_{n<=x} g_X(n) (Theorem 4.8).
+
+    For the planar tree gas,
+        sum_{n<=x} g_T(n) ~ c_T * x^{sigma*} * (log x)^{-3/2},
+    with c_T = sqrt(|P'(sigma*)|) / (2 * sqrt(pi) * sigma*).
+    For the unordered tree gas, with f(s) = 2 P(s) + Z_B(2s),
+        sum_{n<=x} g_B(n) ~ c_B * x^{sigma_B} * (log x)^{-3/2},
+    with c_B = sqrt(|f'(sigma_B)|) / (2 * sqrt(pi) * sigma_B).
+    For words, Wiener-Ikehara gives
+        sum_{n<=x} g_W(n) ~ c_W * x^{sigma_W},
+    with c_W = 1 / (sigma_W * |P'(sigma_W)|).
+    """
+    with mp.workdps(dps):
+        exponents = critical_exponents(dps)
+        sigma_tree = exponents["sigma_tree"]
+        sigma_bush = exponents["sigma_bush"]
+        sigma_word = exponents["sigma_word"]
+        dP_tree = exponents["dP_at_sigma_tree"]
+        dP_word = exponents["dP_at_sigma_word"]
+        df_bush = mp.diff(
+            lambda s: 2 * mp.primezeta(s) + z_bush(2 * s), sigma_bush
+        )
+        c_tree = mp.sqrt(-dP_tree) / (2 * mp.sqrt(mp.pi) * sigma_tree)
+        c_bush = mp.sqrt(-df_bush) / (2 * mp.sqrt(mp.pi) * sigma_bush)
+        c_word = 1 / (sigma_word * (-dP_word))
+        return {
+            "c_tree": c_tree,
+            "c_bush": c_bush,
+            "c_word": c_word,
+            "df_at_sigma_bush": df_bush,
+        }
+
+
+def thermodynamics(beta: float, model: str = "tree", dps: int = 25) -> Dict[str, float]:
+    """Equilibrium thermodynamic observables Z, U, S, C at inverse temperature beta.
+
+    Computes:
+      * Z(beta): canonical partition function,
+      * U(beta) = -d/dbeta log Z(beta): internal energy,
+      * S(beta) = log Z(beta) + beta * U(beta): Gibbs entropy,
+      * C(beta) = beta^2 * d^2/dbeta^2 log Z(beta): heat capacity.
+
+    ``model`` is one of ``"multiset"`` (zeta), ``"word"``, ``"bush"``, ``"tree"``.
+    """
+    fn_map = {
+        "multiset": lambda b: mp.zeta(b),
+        "word": z_word,
+        "bush": z_bush,
+        "tree": z_tree,
+    }
+    if model not in fn_map:
+        raise ValueError(f"unknown model {model!r}; expected one of {list(fn_map)}")
+    fn = fn_map[model]
+    with mp.workdps(dps):
+        b = mp.mpf(beta)
+        Z = fn(b)
+        logZ = mp.log(Z)
+        d1 = mp.diff(lambda x: mp.log(fn(x)), b, 1)
+        d2 = mp.diff(lambda x: mp.log(fn(x)), b, 2)
+        U = -d1
+        S = logZ + b * U
+        C = (b ** 2) * d2
+        return {
+            "beta": float(b),
+            "Z": float(Z),
+            "U": float(U),
+            "S": float(S),
+            "C": float(C),
+        }
+
+
+def partial_sum_table(limit: int = 20000, dps: int = 25) -> Dict[str, Dict[str, object]]:
+    """Compute the partial-sum comparison table of Appendix A.2."""
+    from primeleaf.degeneracy import brute_force_tables
+
+    gt, gb, _ = brute_force_tables(limit)
+    rows: Dict[str, Dict[str, object]] = {}
+    with mp.workdps(dps):
+        for s in (3, 4, 6):
+            partial = mp.fsum(
+                gt[n] * mp.mpf(n) ** (-s) for n in range(2, limit + 1)
+            )
+            closed = z_tree(s)
+            rows[f"Z_T({s})"] = {
+                "partial": partial,
+                "closed": closed,
+                "diff": partial - closed,
+            }
+        for s in (3, 4):
+            partial = mp.fsum(
+                gb[n] * mp.mpf(n) ** (-s) for n in range(2, limit + 1)
+            )
+            closed = z_bush(s)
+            rows[f"Z_B({s})"] = {
+                "partial": partial,
+                "closed": closed,
+                "diff": partial - closed,
+            }
+    return rows
+
+
 def verify(limit: int = 20000, dps: int = 25) -> Dict[str, object]:
     """Reproduce the analytic checks of Appendix A.2.
 

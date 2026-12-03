@@ -4,17 +4,20 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21252898.svg)](https://doi.org/10.5281/zenodo.21252898)
 
-Arithmetic in which multiplication does not return a number. The product of two
-objects is a multiplication tree over prime leaves, and the ordinary integer is the
-shadow of that tree. Read as statistical mechanics: the primes are the modes of a gas
-(mode `p` has energy `log p`), a tree is one microstate (a recorded combination history),
-the Riemann zeta function is the free-boson partition function, `Z = P + Z^2` is a
-statistical bootstrap equation, critical exponents are inverse Hagedorn temperatures,
-and ordinary arithmetic is what survives total coarse-graining. The Fundamental
-Theorem of Arithmetic is exactly the statement that the coarse-grained description is
-faithful.
+Equilibrium statistical mechanics on the logarithmic energy spectrum of primes
+(`epsilon_p = log p`), resolved before Bose symmetrization and before cubic-vertex
+interaction histories are integrated out. At the harmonic Fock level, the Riemann
+zeta function is the free-boson partition function (identical in form to photons or
+harmonic crystal phonons); at the interacting tree level, each microstate is a binary
+coalescence tree conserving energy `E = log N`, carrying configurational entropy
+`S(n) = log g(n)`, whose partition function obeys the tree-level Dyson-Schwinger /
+Hagedorn bootstrap equation `Z = P + Z^2`. Critical exponents are inverse Hagedorn
+temperatures, `P(sigma + it)/P(sigma)` is the thermal survival amplitude, and the
+Fundamental Theorem of Arithmetic is the statement that the harmonic Fock description
+has zero residual configurational entropy.
 
 **Paper:** [`paper/prime-leaf-tree-theory.pdf`](paper/prime-leaf-tree-theory.pdf)
+(source: [`paper/prime-leaf-tree-theory.tex`](paper/prime-leaf-tree-theory.tex))
 
 ## Layout
 
@@ -22,10 +25,10 @@ faithful.
 paper/            the paper (LaTeX + PDF), its figures, and notes
   figures/        generated figures (make with scripts/make_figures.py)
   notes/          the original informal recap and the earlier math-first draft
-primeleaf/        Python package: every computation in the paper's Appendix A
-scripts/          make_figures.py (regenerates the paper's figures)
-tests/            fast pytest suite (the full census is marked slow)
-data/             computed artifacts (tree zeros to t = 5000, the density curve)
+primeleaf/        Python package (v0.3.0): every computation in Appendix A
+scripts/          make_figures.py (regenerates the paper's seven figures)
+tests/            fast pytest suite (35 tests; full census is marked slow)
+data/             computed artifacts (595 branch points to t = 5000, 10 certified critical-strip roots to t = 100, density curve)
 ```
 
 ## Quickstart
@@ -35,7 +38,9 @@ pip install -e ".[dev]"
 
 python -m primeleaf verify-combinatorics   # Appendix A.1  (~30 s)
 python -m primeleaf verify-zeta            # Appendix A.2  (~1 min)
-python -m primeleaf constants              # the critical constants
+python -m primeleaf constants              # critical exponents & Delange constants
+python -m primeleaf verify-box --sigma-min 1.26 --sigma-max 2.72 --t-min 0.3 --t-max 50
+python -m primeleaf spacings               # spacing & number-variance stats vs GUE/Poisson
 pytest                                     # fast test suite
 ```
 
@@ -43,42 +48,55 @@ pytest                                     # fast test suite
 
 | command | reproduces | runtime |
 |---|---|---|
-| `python -m primeleaf verify-combinatorics` | degeneracy formulas vs brute force, n <= 20000 | ~30 s |
-| `python -m primeleaf verify-zeta` | partition-function identities, Hagedorn ladder, bootstrap constants | ~1 min |
-| `python -m primeleaf census --t-max 5000 --sigma-min 1.25 --prime-limit 200000 --threshold 0.09 --out data/zeros_t5000.txt` | the 595 tree zeros to height 5000 | ~1 h |
-| `python -m primeleaf density --sigma 1.30 1.10 1.05 1.02 1.01 1.00 --out data/density_curve.txt` | the density curve D(sigma) and total density D(1) | ~5 min |
-| `python -m primeleaf dominance` | Monte Carlo q_p and the predicted zero density | ~1 min |
-| `python scripts/make_figures.py` | the paper's four figures into paper/figures/ | ~1 min |
+| `python -m primeleaf verify-combinatorics` | degeneracy formulas vs brute force, `n <= 20000` | ~30 s |
+| `python -m primeleaf verify-zeta` | partition-function identities, partial sums, bootstrap constants | ~1 min |
+| `python -m primeleaf constants` | Hagedorn ladder, bootstrap betas, Delange leading constants (`c_T, c_B, c_W`) | ~5 s |
+| `python -m primeleaf verify-box` | argument-principle winding check certifying Table 3 (5.0000) | ~10 s |
+| `python -m primeleaf census --t-max 5000 --sigma-min 1.26 --prime-limit 200000 --threshold 0.09 --out data/zeros_t5000.txt` | the 595 branch points in `[1.26, 2.72] x [0.3, 5000]` | ~1 h |
+| `python -m primeleaf density --sigma 1.30 1.26 1.20 1.10 1.05 1.02 1.01 1.00 --out data/density_curve.txt` | the density curve `D(sigma)` and total density `D(1)` | ~5 min |
+| `python -m primeleaf dominance` | Monte Carlo `q_p` and the predicted branch-point density | ~1 min |
+| `python -m primeleaf spacings` | ordinate spacing stats and exact GUE / Poisson comparison | ~2 s |
+| `python -m primeleaf diffraction` | 1D static structure factor `S(k)` and smooth-integer Bragg peaks | ~2 s |
+| `python -m primeleaf thermodynamics` | equilibrium `U(beta)` and `C(beta)` across all four gases | ~5 s |
+| `python -m primeleaf slicing` | 2D involutive slicing-tree degeneracies `g_slice(n)` and primality check | ~1 s |
+| `python scripts/make_figures.py` | the paper's seven figures into `paper/figures/` | ~45 s |
 | `pytest -m slow` | full census as a test | ~10 min |
 
 ## Key results
 
-| gas | states | inverse limiting temperature |
-|---|---|---|
-| multisets | classical zeta | 1 (pole) |
-| words | ordered prime factorizations | 1.3994333287263303 (P = 1) |
-| bushes | unordered binary trees | 1.9884768518009081 (Otter condition) |
-| trees | planar binary trees | 2.5973851271346716 (P = 1/4), Z = 1/2 there |
+| gas | states | inverse limiting temperature | transition | Delange constant |
+|---|---|---|---|---|
+| multisets | classical zeta | `1` (pole) | pole | `1` |
+| words | ordered prime factorizations | `1.3994333287263303` (`P = 1`) | pole | `0.412773` |
+| bushes | unordered binary trees | `1.9884768518009081` (Otter condition) | cusp, `Z = 1` | `0.151802` |
+| trees | planar binary trees | `2.5973851271346716` (`P = 1/4`) | cusp, `Z = 1/2` | `0.052092` |
 
-Tree zeros (solutions of P(s) = 1/4, the complex-temperature zeros of the tree gas):
-a census finds 595 of them with 0 < t < 5000, all left of sigma* = 2.597, real parts
-wandering (not on a vertical line). Their density in each substrip of Re s > 1 is
-given exactly by the mode-dominance formula (Theorem 5.3, proved in full), with total
-density D(1) = 0.1436 (4-seed Monte Carlo cross-check). The spacing statistics show
-the rigid, quasi-periodic pattern expected of the zeros of an almost periodic
-function, far from both Poisson and GUE: number variance saturates at
-Sigma^2(10) = 0.70 vs 10 for Poisson, and small gaps are rare (8% below half the
-mean spacing).
+Complex-temperature branch points of the tree gas (solutions of `P(s) = 1/4`, zeros of
+the discriminant `1 - 4P`):
+- Their real parts are proved dense in `[1, sigma*]` (Proposition 5.3), so no vertical
+  critical line exists.
+- Their asymptotic density in every substrip of `Re s > 1` is given by the exact
+  mode-dominance rate formula (Theorem 5.4), with total density `D(1) = 0.1436` (4-seed
+  Monte Carlo cross-check) and box density `D(1.26) = 0.1188`.
+- The census in the interior-certified box `[1.26, 2.72] x [0.3, 5000]` finds `595`
+  branch points (against `594.2` predicted by `5000 * D(1.26)`, `0.14%` agreement;
+  for `Re s >= 1.30`, `583` found against `581.2` predicted).
+- Short-range ordinate spacings are much narrower than both Poisson and GUE (`CV = 0.259`,
+  `8.1%` below half the mean spacing vs `11.2%` GUE and `39.3%` Poisson), while
+  long-range number variance (`Sigma^2(1, 2, 5, 10, 20) = 0.20, 0.27, 0.57, 0.70, 1.06`)
+  is tighter than GUE at `L = 1, 2` and crosses mildly above GUE (`0.34, 0.42, 0.51, 0.58, 0.65`)
+  for `L >= 5` due to truncation at the left edge `Re s = 1.26`.
 
 The classical Hagedorn-Frautschi-Nahm bootstrap transplanted onto the prime
-spectrum has beta_H = 2.14875116590273 (Boltzmann counting) and
-beta_H = 2.30723145510135 (Bose counting).
+spectrum has `beta_H = 2.14875116590273` (Boltzmann counting) and
+`beta_H = 2.30723145510135` (Bose counting, integer degeneracies restricting to
+OEIS A000669 on prime powers).
 
-The unordered-tree degeneracy sequence (1, 1, 1, ..., 2 at n = 12, ..., 41 at
-n = 144) is OEIS entry [A375120](https://oeis.org/A375120). Its original formula and
-program counted the equal-factor split as an ordered pair (42 at n = 144 instead of
-41); the verification here exposed the error, and the entry was corrected in July
-2026 with a b-file to n = 10000.
+The unordered-tree degeneracy sequence (`1, 1, 1, ..., 2` at `n = 12`, ..., `41` at
+`n = 144`) is OEIS entry [A375120](https://oeis.org/A375120). Its original formula and
+program counted the equal-factor split as an ordered pair (`42` at `n = 144` instead of
+`41`); the verification here exposed the error, and the entry was corrected in July
+2026 with a b-file to `n = 10000`.
 
 ## Building the paper
 

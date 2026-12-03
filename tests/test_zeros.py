@@ -14,10 +14,24 @@ def test_first_tree_zero():
 
 def test_census_bookkeeping():
     result = zeros.census(t_max=30.0, sigma_range=(1.4, 2.7), prime_limit=20_000)
-    # Table 3: two zeros below t = 30 (t = 10.01 and t = 17.82; third is 27.64).
+    # Table 3: three zeros below t = 30 (t = 10.01, 17.82, 27.64); two below t = 25.
+    assert len(result.zeros) == 3
     assert result.counting(25.0) == 2
     assert len(result.spacings) == len(result.zeros) - 1
     assert all(s > 0 for s in result.spacings)
+
+
+def test_argument_principle_matches_table3():
+    # Table 3: exactly 5 zeros in [1.4, 2.7] x [0.3, 50.0].
+    winding = zeros.argument_principle_count(1.4, 2.7, 0.3, 50.0, dt=0.25)
+    assert abs(winding - 5.0) < 0.05
+
+
+def test_gue_number_variance_exact():
+    # Standard GUE benchmarks: L=1 ~ 0.344, L=5 ~ 0.509, L=10 ~ 0.579.
+    assert abs(zeros.gue_number_variance(1) - 0.3442) < 1e-3
+    assert abs(zeros.gue_number_variance(5) - 0.5090) < 1e-3
+    assert abs(zeros.gue_number_variance(10) - 0.5793) < 1e-3
 
 
 def test_census_save_load_roundtrip(tmp_path):

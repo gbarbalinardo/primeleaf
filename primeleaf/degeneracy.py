@@ -6,7 +6,7 @@ integer n:
 * ``g_tree`` -- planar binary trees (Proposition 3.4; OEIS A144757),
 * ``g_word`` -- ordered prime factorizations (Proposition 3.5; OEIS A008480),
 * ``g_bush`` -- unordered binary trees (Proposition 3.6; Wedderburn-Etherington
-  on prime powers; not in the OEIS as of July 2026),
+  on prime powers; OEIS A375120, corrected in July 2026 following this work),
 * multisets -- identically 1: the Fundamental Theorem of Arithmetic.
 
 ``brute_force_tables`` evaluates the *defining* recursions (leaf-or-split),
@@ -76,18 +76,27 @@ def g_bush(n: int) -> int:
 
 
 @lru_cache(maxsize=None)
-def a375120(n: int) -> int:
-    """OEIS A375120's convention: *ordered* children on a diagonal split (d, d).
+def a375120_legacy(n: int) -> int:
+    """Pre-July-2026 erroneous OEIS A375120 formula: ordered children on (d, d).
 
-    Kept for comparison: it first diverges from ``g_bush`` at n = 144
-    (42 against the true unordered count 41), and disagrees with
-    Wedderburn-Etherington on prime powers.
+    Kept for historical comparison: it first diverged from ``g_bush`` at
+    n = 144 (42 against the true unordered count 41) and disagreed with
+    Wedderburn-Etherington on prime powers. OEIS A375120 was corrected in
+    July 2026 to match ``g_bush`` (with a(1) = 1).
     """
+    if n < 2:
+        raise ValueError("degeneracies are defined for n >= 2")
     if is_prime(n):
         return 1
     return sum(
-        a375120(d) * a375120(n // d) for d in divisors(n) if 2 <= d <= n // d
+        a375120_legacy(d) * a375120_legacy(n // d)
+        for d in divisors(n)
+        if 2 <= d <= n // d
     )
+
+
+#: Backwards-compatible alias for the pre-July-2026 ordered-diagonal convention.
+a375120 = a375120_legacy
 
 
 def entropy(n: int, level: str = "tree") -> float:

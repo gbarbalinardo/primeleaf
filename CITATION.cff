@@ -7,18 +7,21 @@ authors:
     email: gbarbalinardo@ucdavis.edu
     affiliation: "University of California, Davis; Da Vinci Labs"
     orcid: "https://orcid.org/0000-0002-7829-4403"
-version: 0.1.5
-date-released: "2026-07-07"
+version: 0.3.0
+date-released: "2026-12-03"
 license: MIT
 doi: 10.5281/zenodo.21252898
 repository-code: "https://github.com/gbarbalinardo/primeleaf"
 keywords:
-  - number theory
-  - prime numbers
-  - partition functions
   - statistical mechanics
-  - complex-temperature zeros
+  - partition functions
+  - Hagedorn temperature
+  - complex-temperature singularities
+  - configurational entropy
+  - Dyson-Schwinger trees
+  - prime zeta function
   - almost periodic functions
+  - slicing trees
 preferred-citation:
   type: unpublished
   title: "Prime-Leaf Tree Theory: arithmetic as the statistical mechanics of multiplication histories"
@@ -26,4 +29,4 @@ preferred-citation:
     - family-names: Barbalinardo
       given-names: Giuseppe
   year: 2026
-  notes: "Manuscript, submitted. PDF at paper/prime-leaf-tree-theory.pdf in this repository."
+  notes: "Preprint. PDF at paper/prime-leaf-tree-theory.pdf in this repository."

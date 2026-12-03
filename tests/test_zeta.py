@@ -12,10 +12,29 @@ def test_critical_exponents_match_paper():
 
 def test_tree_gas_at_its_hagedorn_point():
     # Theorem 4.3: P(sigma*) = 1/4 and Z_tree(sigma*) = 1/2 exactly.
+    with mp.workdps(25):
+        sigma_star = zeta.critical_exponents(dps=25)["sigma_tree"]
+        assert abs(mp.primezeta(sigma_star) - mp.mpf(1) / 4) < mp.mpf("1e-20")
+        assert abs(zeta.z_tree(sigma_star + mp.mpf("1e-18")) - mp.mpf(1) / 2) < mp.mpf("1e-8")
+
+
+def test_word_and_prime_zeta():
     with mp.workdps(20):
-        sigma_star = mp.mpf(zeta.REFERENCE["sigma_tree"])
-        assert abs(mp.primezeta(sigma_star) - mp.mpf(1) / 4) < mp.mpf("1e-15")
-        assert abs(zeta.z_tree(sigma_star) - mp.mpf(1) / 2) < mp.mpf("1e-6")
+        p2 = zeta.prime_zeta(2)
+        assert abs(p2 - mp.mpf(zeta.REFERENCE["prime_zeta_2"])) < mp.mpf("1e-15")
+        assert abs(zeta.z_word(2) - p2 / (1 - p2)) < mp.mpf("1e-18")
+
+
+def test_delange_asymptotics():
+    d = zeta.delange_asymptotics(dps=20)
+    assert abs(float(d["c_tree"]) - 0.0520924) < 1e-6
+    assert abs(float(d["c_word"]) - 0.412773) < 1e-5
+    assert float(d["c_bush"]) > 0.05
+
+
+def test_verify_report():
+    report = zeta.verify(limit=500, dps=20)
+    assert report["ok"], report
 
 
 def test_partial_sums_match_functional_equations():
