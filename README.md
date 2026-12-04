@@ -1,6 +1,5 @@
 # Prime-Leaf Tree Theory
 
-[![CI](https://github.com/gbarbalinardo/primeleaf/actions/workflows/ci.yml/badge.svg)](https://github.com/gbarbalinardo/primeleaf/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21252898.svg)](https://doi.org/10.5281/zenodo.21252898)
 
