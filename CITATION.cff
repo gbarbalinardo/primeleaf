@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite the paper below."
-title: "Prime-Leaf Tree Theory: arithmetic as the statistical mechanics of multiplication histories"
+title: "Prime-Leaf Tree Theory: Statistical mechanics, quantum fiber dynamics, and loop quantization of prime constructions"
 authors:
   - family-names: Barbalinardo
     given-names: Giuseppe
@@ -11,22 +11,35 @@ version: 0.4.0
 date-released: "2026-12-13"
 license: MIT
 doi: 10.5281/zenodo.21252898
+identifiers:
+  - type: other
+    value: "arXiv:2612.10941"
+    description: "arXiv preprint"
+  - type: doi
+    value: "10.5281/zenodo.21252898"
+    description: "Zenodo software & data archive (all versions)"
 repository-code: "https://github.com/gbarbalinardo/primeleaf"
 keywords:
   - statistical mechanics
-  - partition functions
+  - prime constructions
   - Hagedorn temperature
   - complex-temperature singularities
-  - configurational entropy
-  - Dyson-Schwinger trees
-  - prime zeta function
-  - almost periodic functions
-  - slicing trees
+  - quantum chaos
+  - Connes-Kreimer Hopf algebra
+  - Dyson-Schwinger equations
+  - Laguerre-Whittaker linearization
+  - Lean 4
 preferred-citation:
-  type: unpublished
-  title: "Prime-Leaf Tree Theory: arithmetic as the statistical mechanics of multiplication histories"
+  type: article
+  title: "Prime-Leaf Tree Theory: Statistical mechanics, quantum fiber dynamics, and loop quantization of prime constructions"
   authors:
     - family-names: Barbalinardo
       given-names: Giuseppe
+      affiliation: "Da Vinci Labs"
+      orcid: "https://orcid.org/0000-0002-7829-4403"
   year: 2026
-  notes: "Preprint. PDF at paper/prime-leaf-tree-theory.pdf in this repository."
+  url: "https://arxiv.org/abs/2612.10941"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.10941"
+  notes: "arXiv:2612.10941 [cond-mat.stat-mech]; PDF at paper/prime-leaf-tree-theory.pdf in this repository."

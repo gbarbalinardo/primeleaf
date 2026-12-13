@@ -1,6 +1,7 @@
 # Prime-Leaf Tree Theory
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.10941-b31b1b.svg)](https://arxiv.org/abs/2612.10941)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21252898.svg)](https://doi.org/10.5281/zenodo.21252898)
 
 Equilibrium statistical mechanics on the logarithmic energy spectrum of primes
@@ -107,7 +108,6 @@ make paper        # or: cd paper && latexmk -pdf prime-leaf-tree-theory.tex
 ## Citing
 
 See [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button uses it).
-The repository is archived on Zenodo: DOI
-[10.5281/zenodo.21252898](https://doi.org/10.5281/zenodo.21252898) (all versions).
-Until the paper has a journal or arXiv identifier, cite the manuscript PDF via that
-DOI.
+
+- **Preprint:** G. Barbalinardo, *Prime-Leaf Tree Theory: Statistical mechanics, quantum fiber dynamics, and loop quantization of prime constructions*, [arXiv:2612.10941](https://arxiv.org/abs/2612.10941) (2026).
+- **Code, data & Lean 4 archive:** Zenodo DOI [10.5281/zenodo.21252898](https://doi.org/10.5281/zenodo.21252898) (all versions).
