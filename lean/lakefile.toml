@@ -1,0 +1,6 @@
+name = "PrimeLeafLean"
+version = "0.1.0"
+defaultTargets = ["PrimeLeafLean"]
+
+[[lean_lib]]
+name = "PrimeLeafLean"

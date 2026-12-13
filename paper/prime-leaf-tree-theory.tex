@@ -43,11 +43,10 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \title{Prime-Leaf Tree Theory\\[2mm]
-\large Arithmetic as the statistical mechanics of multiplication histories}
+\large Statistical mechanics, quantum fiber dynamics, and loop quantization of prime constructions}
 \author{Giuseppe Barbalinardo%
-\thanks{Email: \texttt{gbarbalinardo@ucdavis.edu}.
+\thanks{Email: \texttt{giuseppe@dvnclabs.com}.
 ORCID: \href{https://orcid.org/0000-0002-7829-4403}{0000-0002-7829-4403}.}\\[4pt]
-\small University of California, Davis, CA, USA\\
 \small Da Vinci Labs, Berkeley, CA, USA}
 \date{December 2026}
 
@@ -55,60 +54,64 @@ ORCID: \href{https://orcid.org/0000-0002-7829-4403}{0000-0002-7829-4403}.}\\[4pt
 \maketitle
 
 \begin{abstract}
-We formulate an exact statistical mechanics of multiplication histories over the
-logarithmic single-particle spectrum $\{\varepsilon_p = \log p\}$ of primes. At the
-fully coarse-grained Fock level, this spectrum defines a non-interacting harmonic
-boson gas (analogous to photons or harmonic crystal phonons) whose canonical
-partition function is the Riemann zeta function $\zeta(\beta)$ (Julia's gas of
-numbers and Bost--Connes). Here we resolve the system prior to Bose symmetrization
-and prior to integrating out cubic-vertex interaction histories: a microstate is a
-multiplication tree, an ordered, parenthesized binary coalescence history conserving
-energy $E = \log N$ at every vertex. Forgetting history (associativity) and
-symmetrizing (commutativity) are independent coarse-grainings, yielding four
-exactly solvable statistical ensembles whose partition functions are functionals of
-the single-particle partition function $P(\beta) = \sum_p e^{-\beta\varepsilon_p}$.
-Their configurational entropies drive a strict ladder of inverse limiting (Hagedorn)
-temperatures $1 < 1.3994\ldots < 1.9885\ldots < \sigma^{*} = 2.5974\ldots$. The
-associative (history-forgetting) gases diverge at simple poles, whereas the tree
-gases obey tree-level Dyson--Schwinger / statistical-bootstrap equations and converge
-at square-root branch points ($Z_\cT(\sigma^{*}) = \tfrac12$,
-$Z_\cB(\sigma_\cB) = 1$) with universal branched-polymer criticality; Delange's
-Tauberian theorem gives exact asymptotics for all three nontrivial state-counting
-functions. In complex inverse temperature $\beta = \sigma + it$ (equivalently
-Wick-rotated real-time evolution), $P(\sigma + it)/P(\sigma)$ is the thermal survival
-amplitude of the single-particle spectrum. The tree gas inherits the Riemann zeros
-through $P$, while its new square-root branch points---the solutions of
-$P(\beta) = \tfrac14$, zeros of the discriminant $1 - 4P$ analogous to Fisher and
-Yang--Lee edge singularities---have real parts dense in $[1, \sigma^{*}]$ and carry
-an exact asymptotic density in every substrip of $\operatorname{Re}\beta > 1$ given
-by mode-dominance probabilities (total density $D(1) = 0.1436\ldots$). A census of
-$595$ branch points in $[1.26, 2.72] \times [0.3, 5000]$ matches the box-restricted
-density $D(1.26) = 0.1188\ldots$ to within $0.2\%$, exhibits narrow short-range
-ordinate spacings tighter than both Poisson (integrable) and GUE (chaotic)
-benchmarks, and displays a 1D quasicrystal static structure factor $S(k)$ with sharp
-Bragg peaks scaling linearly with $N$ at composite-integer wavenumbers
-$k = \log 2, \log 12, \log 24, \log 4, \log 6, \log 48, \ldots$ (nonlinear harmonic
-mixing of prime frequencies, in sharp contrast with Riemann's prime-power-only
-diffraction) over a strongly suppressed small-$k$ background. Extending $P(s)$
-holomorphically across $\operatorname{Re}\, s = 1$ via M\"obius inversion certifies
-$7$ additional branch points inside the critical strip
-$\tfrac12 < \operatorname{Re}\, s < 1$ up to height $100$ (beginning at
-$0.7539 + 7.7667i$). The Fundamental Theorem of Arithmetic appears as zero residual
-configurational entropy at the harmonic Fock level, and the classical laws of
-arithmetic stratify by observability on both grouped states and two-dimensional
-rectangular assemblies (slicing trees with involutive transposition $(A^T)^T = A$,
-whose exact area degeneracies $g_{\mathrm{slice}}(n)$ isolate primes via
-$g_{\mathrm{slice}}^{\mathrm{unit}}(n) = 2C_{n-1}$). All results are reproducible
-from an accompanying open-source package.
+We formulate an exact statistical mechanics and quantum microstate theory of
+\emph{prime constructions}: ordered, parenthesized binary coalescence histories
+$\tau = \langle a, b \rangle$ over the logarithmic prime spectrum
+$\{\varepsilon_p = \log p\}$ whose coarse-grained shadow $\lfloor \tau \rfloor = n$
+is an ordinary integer conserving energy $E = \log n$ at every merge. At the fully
+coarse-grained harmonic Fock level, the system reduces to Julia's free-boson gas
+with partition function $\zeta(\beta)$ and zero residual entropy (the Fundamental
+Theorem of Arithmetic). Resolving histories prior to associativity and Bose
+symmetrization yields a commuting square of four exactly solvable ensembles whose
+inverse limiting (Hagedorn) temperatures form a strict ladder
+$1 < 1.3994\ldots < 1.9885\ldots < \sigma^{*} = 2.5974\ldots$, separating
+pole-divergent associative gases (escaping to Type~III$_1$ at criticality) from
+convergent cubic-tree gases ($Z_\cT(\sigma^{*}) = \tfrac12 < \infty$, retaining a
+normal faithful Type~I Gibbs state with infinite mean energy and entropy). In
+complex inverse temperature $s = \sigma + it$, the tree discriminant $1 - 4P(s)$
+generates square-root branch points with real parts dense in $[1, \sigma^{*}]$,
+exact mode-dominance asymptotic density $D(1) = 0.1436\ldots$ verified against a
+$595$-root census, quasicrystal Bragg diffraction $S(k)$ at composite-integer
+wavenumbers, and $7$ certified roots inside the critical strip
+$\tfrac12 < \operatorname{Re} s < 1$.
+
+Going beyond static counting, we uncover three deeper algebraic and physical
+structures, formalized in a self-contained, zero-\texttt{sorry} Lean~4 library
+(\texttt{PrimeLeafLean}, $35$ machine-checked theorems):
+(i) On each finite-dimensional integer fiber $\mathcal{H}_n = \mathbb{C}[\pi^{-1}(n)]$,
+$2$--$2$ Pachner rotations and internal node-swaps connect every composite fiber;
+weighting unordered bushes by QFT Feynman symmetry factors $|\operatorname{Aut}(b)|^{-1}$
+eliminates Otter's $Z(2s)$ anomaly identically; the chirality Laplacian $L_\sigma$
+has an exact even-integer spectrum with a $+2$ Bose--Fermi exchange gap; the full
+fiber Hamiltonian $H_n = L_\alpha + L_\sigma$ exhibits parity-resolved GOE-to-GUE
+quantum chaos ($\dim \mathcal{H}_{2^9} = 1430$) with $1/k$ critical gap scaling;
+and the Boltzmann entropy $\log g_\cT(n)$ decomposes recursively as expected
+root-cut entanglement entropy.
+(ii) Unary-contracting admissible cuts define a strictly coassociative,
+non-cocommutative binary Connes--Kreimer Hopf algebra $\mathcal{H}_{\mathrm{PL}}$
+whose antipode shadow is the Liouville function $\lambda(n) = (-1)^{\Omega(n)}$,
+while assigning internal vertices a propagator weight $\lfloor \tau_v \rfloor^{-z}$
+yields the depth-redshift Dyson--Schwinger equation $G(s,z) = P(s) + G(s+z,z)^2$,
+completely eliminating the Hagedorn wall for every $z > 0$.
+(iii) Lifting $Z = P + Z^2$ to the loop Riccati equation $Z = P + Z^2 + h P^2 Z'$
+cancels the square-root branch cut identically at one loop ($Z_1 = P^2/(1-4P)$),
+maps via Cole--Hopf linearization to the 1D Coulomb--Whittaker Schr\"odinger
+equation with classical turning point $P(s) = \tfrac14$, and collapses at quantized
+coupling $h = -1/N$ to an exact associated-Laguerre rational ladder
+$Z_N(P) = P\,L_{N-1}^{(0)}(N/P)/L_{N-1}^{(1)}(N/P)$ realized microscopically by
+Pauli-excluding stack-bounded trees ($s_{2m-1}=s_{2m}=1-m/N$), unifying pure
+primes ($N=1$), the word-gas pole ($N=2$), and the tree cusp ($N\to\infty$) with
+Airy $N^{-2/3}$ edge scaling. All numerical results and Lean proofs are publicly
+reproducible.
 \end{abstract}
 
-\noindent\textbf{Keywords:} statistical mechanics; partition functions; limiting
-(Hagedorn) temperature; complex-temperature singularities; configurational entropy;
-Dyson--Schwinger trees; almost periodic functions; prime zeta function; slicing trees
+\noindent\textbf{Keywords:} statistical mechanics; prime constructions; Hagedorn
+temperature; complex-tem\-per\-a\-ture singularities; quantum chaos; Connes--Kreimer Hopf
+algebra; Dyson--Schwinger equations; Laguerre--Whittaker linearization; Lean~4
 
 \medskip
 \noindent\textbf{Mathematics Subject Classification (2020):} 82B26, 11M41 (primary);
-82B05, 05A16, 42A75 (secondary)
+82B05, 81Q50, 16T05, 05A16, 42A75 (secondary)
 
 \tableofcontents
 
@@ -140,19 +143,25 @@ the classical Bose gas $\zeta(\beta) = \prod_p (1 - e^{-\beta\varepsilon_p})^{-1
 describes non-interacting harmonic modes (like photons or harmonic crystal phonons)
 whose occupation numbers uniquely determine each state, leaving zero residual entropy.
 Here we resolve the same spectrum at the interacting tree level, before evaluation. A
-product is represented by a \emph{multiplication tree}: an unevaluated, ordered,
-parenthesized history of binary cubic-vertex coalescences conserving energy
-$E = \log N$ at every merge. (The grouped packings and rectangular arrays return in
-\S\ref{sec:bridge}, where the distinction between flat aggregates and structured
+product is represented by a \emph{prime construction} (or \emph{multiplication tree}):
+an unevaluated, ordered, parenthesized history $\tau = \langle a, b \rangle$ (written
+$a \boxtimes b$ in \S\S\ref{sec:trees}--\ref{sec:analytic} to emphasize the free
+binary product) of binary cubic-vertex coalescences conserving energy $E = \log N$ at
+every merge. (The grouped packings and rectangular arrays return in
+Appendix~\ref{sec:bridge}, where the distinction between flat aggregates and structured
 products becomes a set of stratification theorems.) The familiar integer is recovered
-only through an evaluation map, the \emph{shadow} $N$, which reads off the single
-conserved quantity and discards the assembly history. From this standpoint the
-classical laws of multiplication are properties of the coarse-graining map rather than
-of multiplication itself: they record which distinct microstates the measurement
-collapses. In the thermodynamic dictionary developed below, the primes are the
-single-particle modes, an integer is a measured energy, the Riemann zeta function is
-the harmonic free-boson partition function, and ordinary arithmetic is what survives
-full coarse-graining.
+only through an evaluation map, the \emph{shadow} $\lfloor \tau \rfloor \equiv N(\tau)$,
+which reads off the single conserved quantity and discards the assembly history. From
+this standpoint the classical laws of multiplication are properties of the
+coarse-graining map rather than of multiplication itself: they record which distinct
+microstates the measurement collapses, and the local moves implementing those laws---%
+Pachner rotations $\alpha\colon \langle\langle a, b \rangle, c\rangle \leftrightarrow
+\langle a, \langle b, c \rangle\rangle$ and chirality swaps
+$\sigma\colon \langle a, b \rangle \leftrightarrow \langle b, a \rangle$---define
+explicit gauge dynamics on each fixed-energy fiber. In the thermodynamic dictionary
+developed below, the primes are the single-particle modes, an integer is a measured
+energy, the Riemann zeta function is the harmonic free-boson partition function, and
+ordinary arithmetic is what survives full coarse-graining.
 
 \subsection{The dictionary}\label{sec:dictionary}
 
@@ -163,32 +172,32 @@ object on the left satisfies, verbatim, the defining equation of the object on t
 right) or is explicitly flagged as analogy or imagery.
 
 \begin{table}[ht]
-\centering\small
+\centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}ll@{}}
 \toprule
-tree theory & statistical mechanics \\
+prime-construction theory & statistical mechanics \& quantum dynamics \\
 \midrule
 prime $p$ & a harmonic mode of energy $\varepsilon_p = \log p$ \\
-multiplication tree $T \in \cT$ & cubic-vertex ($\phi^3$) coalescence history of modes \\
-$\boxtimes$ (pair formation) & binary merge; on energies $E = \log N$ it is energy conservation \\
-shadow $N(T)$ & the measurement: the measured integer $e^{E(T)}$ \\
+prime construction $\tau = \langle a, b\rangle \in \cT$ & cubic-vertex ($\phi^3$) coalescence history of modes \\
+$\langle\cdot,\cdot\rangle$ (or $\boxtimes$, pair formation) & binary merge; on energies $E = \log N$ it is energy conservation \\
+shadow $\lfloor \tau \rfloor \equiv N(\tau)$ & the measurement: the measured integer $e^{E(\tau)}$ \\
 left--right order kept & ordered channels, as for planar diagrams \\
 parenthesization kept & interaction history retained \\
-quotient by associativity & forget the history, keep the particle list: asymptotic state \\
-quotient by commutativity & Bose--Einstein symmetrization \\
-words $\cW$ & basis of the distinguishable (Boltzmann) Fock space \\
-multisets $\cM$ & free-boson (phonon/photon) occupation numbers: Julia's gas \\
+Pachner rotation $\alpha$; chirality swap $\sigma$ & local associativity/commutativity gauge moves on fiber $\cT_n$ \\
+fiber Hamiltonian $H_n = L_\alpha + L_\sigma$ & quantum dynamics on $\mathcal{H}_n = \ell^2(\cT_n)$ (GOE$\to$GUE chaos) \\
+words $\cW$; bushes $\cB$; multisets $\cM$ & Boltzmann Fock space; unordered trees; free bosons (Julia's gas) \\
 degeneracy $g(n)$; \ $S(n) = \log g(n)$ & microstate count and configurational entropy of energy $\log n$ \\
 Fund.\ Thm.\ of Arithmetic & occupation-number basis has zero residual entropy: $S_\cM \equiv 0$ \\
 $Z(s) = \sum N^{-s}$, \ $s = \beta$ & canonical partition function at inverse temperature $\beta$ \\
 $Z = P + Z^2$ & tree-level Dyson--Schwinger / Hagedorn--Frautschi bootstrap \\
+$Z = P + Z^2 + h P^2 Z'$ & all-loop Dyson--Schwinger; Coulomb--Whittaker eq.\ ($w=1/P$) \\
+$h = -1/N$ rational ladder $Z_N(P)$ & Pauli-excluding stack gas; Laguerre pole condensation ($N\to\infty$) \\
+$\Delta_{\mathrm{bin}}$; $G(s,z)=P(s)+G(s+z,z)^2$ & binary Connes--Kreimer coproduct; depth-redshift UV cure \\
 critical exponents $\sigma$ & inverse limiting (``Hagedorn'') temperatures $\beta_H$ \\
 $P(\sigma + it)/P(\sigma)$ & single-particle thermal survival (Loschmidt) amplitude at time $t$ \\
 solutions of $P(s) = \tfrac14$ & complex-temperature branch points (discriminant zeros; Fisher-type) \\
-grouped quantities $\cG$ & states of hierarchically clustered matter \\
-the action $\act(T)$ & a process applied to states; $\boxtimes \mapsto$ composition \\
-flattening $\alpha$ & the extensive observable (particle number); expectation level \\
+$\cG$, action $\act$, flattening $\alpha$ & clustered matter, processes, particle number (App.~\ref{sec:bridge}) \\
 \bottomrule
 \end{tabular}
 \caption{The dictionary. The ``measurement'' and ``clustered matter'' rows are
@@ -282,33 +291,50 @@ certifies $10$ roots in $[0.55, 1.26] \times [0.3, 100]$ by the argument princip
 including $7$ strictly inside the critical strip $\tfrac12 < \operatorname{Re} s < 1$
 starting at $0.7539 + 7.7667i$ (\S\ref{sec:critstrip}).
 
-\item \textbf{The additive bridge and slicing geometry} (\S\ref{sec:bridge}). Trees
-act as \emph{processes} on states of clustered matter (boxed heaps of unit quanta),
-and the classical laws stratify by observability: associativity is invisible to the
-action (exactly, because processes compose), while commutativity fails on states
-and holds only in expectation, and distributivity holds only in expectation. The
-primes themselves are then derivable inside the additive world: a size is composite
-iff its heap can crystallize into $k \ge 2$ identical cells of $m \ge 2$ quanta;
-primes are the non-crystallizable sizes. We also exhibit a two-dimensional geometric
-realization via rectangular assemblies (slicing trees with horizontal join and an
-involutive axis transposition $(A^T)^T = A$), proving finite area degeneracy,
-enumerating the exact sequences $g_{\mathrm{slice}}^{\mathrm{unit}}(n)$ and
-$g_{\mathrm{slice}}^{\mathrm{prime}}(n)$, and establishing the 2D slicing primality
-criterion $g_{\mathrm{slice}}^{\mathrm{unit}}(n) = 2C_{n-1} \iff n$ prime
-(\S\ref{sec:slicing}).
+\item \textbf{Quantum fiber dynamics, Hopf structure, and $1/N$ loop quantization}
+(\S\ref{sec:quantum_loops}). Equipping each fixed-energy fiber $\cT_n$ with the local
+gauge moves $\alpha$ (Pachner rotations) and $\sigma$ (chirality swaps) yields a
+connected quantum fiber geometry: (i)~the swap-orbit Feynman symmetry-factor identity
+$|\operatorname{Emb}(b)| \cdot 2^{\operatorname{sym}(b)} = 2^{\Omega(n)-1}$ eliminates
+Otter's $Z_\cB(2s)$ term identically and gives the exact even-integer spectrum and
+$+2$ Bose--Fermi exchange gap of $L_\sigma$, while the full fiber Hamiltonian
+$H_n = L_\alpha + L_\sigma$ is $S_k$-equivariant, exhibits parity-resolved GOE quantum
+chaos ($\langle r\rangle = 0.5135$ on $\mathcal{H}_{2^9}$, shifting toward GUE,
+$\langle r\rangle = 0.5560$, under chiral flux $\theta = \pi/3$), closes its spectral
+gap critically as $\Delta(k) \sim 1/k$, and admits an exact recursive root-cut
+entanglement decomposition of $S_\cT(n)$; (ii)~a unary-contracting Connes--Kreimer
+coproduct $\Delta_{\mathrm{bin}}$ makes $\cT$ a strictly coassociative,
+energy-conserving Hopf algebra whose antipode shadow is the Liouville function
+$\lambda(n) = (-1)^{\Omega(n)}$, contrasting the Type~I finite-partition-function
+critical state of $\cT$ against the Type~III$_1$ escapes of $\zeta$ and $\cW$, while
+internal-propagator weighting $\prod_{v\in\mathrm{int}} \lfloor\tau_v\rfloor =
+\prod_{\mathrm{leaf}} p^{d(p)}$ yields the depth-redshift equation
+$G(s,z) = P(s) + G(s+z,z)^2$, analytic on all of $\operatorname{Re} s > 1$ for every
+$z > 0$; (iii)~promoting $Z = P + Z^2$ to the all-loop Dyson--Schwinger equation
+$Z = P + Z^2 + h P^2 Z'$ exhibits exact $1$-loop branch-cut cancellation
+($Z_1 = P^2/(1-4P)$, $c_{k+2,1} = 4^k$), Gevrey-$1$ top-loop growth $k!$, and
+exact Cole--Hopf linearization to the 1D radial Coulomb--Whittaker Schr\"odinger
+equation $h^2\psi''(w) + (\tfrac{1}{w} - \tfrac{1}{4})\psi(w) = 0$ ($w = 1/P$) with
+classical turning point $P(s) = \tfrac14$. At quantized $h = -1/N$, the exact solution
+is the rational Laguerre ratio $Z_N(P) = P\,L_{N-1}^{(0)}(N/P)/L_{N-1}^{(1)}(N/P)$
+with finite Stieltjes continued-fraction weights $s_{2m-1} = s_{2m} = 1 - m/N$,
+realized microscopically by Pauli-excluding bounded-stack prime constructions: $N=1$
+is the prime gas $P$, $N=2$ reproduces the Boltzmann word-gas pole at $P=1$, and as
+$N\to\infty$ the $N-1$ Laguerre poles condense onto the tree branch cut $[1/4,\infty)$
+with Airy $N^{-2/3}$ edge scaling. All structural, Hopf, depth-redshift, and
+Coulomb--Whittaker/Laguerre/Pauli-stack theorems are machine-verified with zero
+\texttt{sorry} in Lean~4 (Appendix~\ref{app:lean}).
 
-\item \textbf{Computational content} (\S\ref{sec:comp}). Microstate counting is
-\emph{shape-blind}: every degeneracy depends only on the exponent profile of $n$, so
-no counting of histories can locate primes. In the other direction, a random integer
-seen at full resolution is a universal random object: a uniform Catalan tree with a
-Gaussian, $\log\log x$, number of prime factors (Erd\H{o}s--Kac lifted to trees).
-The interface where the theory genuinely meets the complexity of finding primes is
-\emph{expression cost}: integer complexity is the first invariant here that escapes
-$P$ (it distinguishes $4$ from $9$), its addition dividend $\delta(n) = A(n) - \|n\|$
-is superadditive and therefore unbounded ($\delta(55^k) \ge k$), Wilson's theorem
-makes primality one factorial-expression away, and the open frontier, deterministic
-prime generation, is a derandomization problem that the theory maps without
-shortening.
+\item \textbf{Supplementary structures: additive bridge, slicing geometry, and
+computational content} (Appendices~\ref{sec:bridge} and~\ref{sec:comp}). To keep the
+main narrative focused on the statistical mechanics, analytic singularity structure,
+and quantum/loop theory, two complementary developments are collected in the
+appendices: Appendix~\ref{sec:bridge} constructs the action of trees as processes on
+clustered matter, derives the primes internally via non-crystallizability, and builds
+the two-dimensional involutive slicing-tree realization ($g_{\mathrm{slice}}^{\mathrm{unit}}(n)
+= 2C_{n-1} \iff n$ prime); Appendix~\ref{sec:comp} establishes shape-blindness,
+lifts Erd\H{o}s--Kac to random trees, and analyzes integer expression cost and its
+unbounded superadditive addition dividend $\delta(n) = A(n) - \|n\|$.
 \end{enumerate}
 
 \subsection{Relation to existing work}\label{sec:priorart}
@@ -342,11 +368,17 @@ itself (as opposed to the level set $P(s) = \tfrac14$ studied here) have recentl
 been analyzed by Belovas, \v{C}epaityt\.e, and Sabaliauskas~\cite{belovas}. The
 value distribution of almost periodic Dirichlet series goes back to Bohr--Jessen,
 Weyl's mean-motion papers, Jessen--Tornehave, and Borchsenius--Jessen~\cite{bohrjessen,weylmm,jessentornehave,borchsenius}.
-In \S\ref{sec:bridge}, closest in spirit to the unsymmetrized viewpoint is Loday's
-\emph{arithmetree}~\cite{loday,brunoyasaki} (where trees themselves are the numbers,
-rather than unevaluated histories of ordinary integers), while the two-dimensional
-rectangular assemblies of \S\ref{sec:slicing} connect to two-dimensional picture
-languages~\cite{giammarresi} and VLSI slicing trees~\cite{otten}.
+The renormalization Hopf algebra of rooted trees is due to Connes and
+Kreimer~\cite{conneskreimer}, continued-fraction lattice-path representations go back
+to Flajolet~\cite{flajolet1980}, bulk level-spacing ratios for GOE/GUE quantum chaos
+follow Atas et al.~\cite{atas2013}, and machine-checked formalization uses
+Lean~4~\cite{lean4}.
+In Appendix~\ref{sec:bridge}, closest in spirit to the unsymmetrized viewpoint is
+Loday's \emph{arithmetree}~\cite{loday,brunoyasaki} (where trees themselves are the
+numbers, rather than unevaluated histories of ordinary integers), while the
+two-dimensional rectangular assemblies of Appendix~\ref{sec:slicing} connect to
+two-dimensional picture languages~\cite{giammarresi} and VLSI slicing
+trees~\cite{otten}.
 
 Against this background the contributions here are: the two-dimensional
 coarse-graining (the square, with the non-planar corner, its Otter equation, its
@@ -354,13 +386,15 @@ limiting temperature, and its exact Delange asymptotics); the exact critical val
 $Z_\cT(\sigma^{*}) = \tfrac12$, $Z_\cB(\sigma_\cB) = 1$, and the attainability
 dichotomy; the density-of-real-parts proof, exact dominance-rate formula, and
 certified census for the complex-temperature branch points $P(s) = \tfrac14$; the
-process/state/expectation stratification of the arithmetic laws together with the
-involutive slicing-tree realization; and the internal derivation of the primes. One
-caution runs through the paper: a free structure by itself carries no information
-about the primes. Everything classically hard enters through the single-particle
-spectrum, that is through $P(\beta)$, or through the additive bridge. What the theory
-offers is a clean separation of the structural from the arithmetic, and computable
-invariants in the separated layers.
+quantum fiber dynamics, binary Connes--Kreimer Hopf algebra, depth-redshift UV cure,
+and $1/N$ Coulomb--Whittaker/Laguerre/Pauli-stack loop quantization (all backed by a
+zero-\texttt{sorry} Lean~4 formalization); and the supplementary additive bridge,
+involutive slicing-tree realization, and expression-cost analysis. One caution runs
+through the paper: a free structure by itself carries no information about the primes.
+Everything classically hard enters through the single-particle spectrum, that is
+through $P(\beta)$, or through the additive bridge. What the theory offers is a clean
+separation of the structural from the arithmetic, and computable invariants in the
+separated layers.
 
 %======================================================================
 \section{Multiplication trees}\label{sec:trees}
@@ -605,7 +639,7 @@ $g_\cT = C_{\omega-1}\,\omega!$, $g_\cW = \omega!$, and $g_\cB = (2\omega-3)!!$
 (OEIS A001147). The entropy of a squarefree integer therefore measures nothing
 beyond its number of prime factors; everything finer in the degeneracies is
 carried by repeated primes. This is the sharpest form of the shape-blindness of
-\S\ref{sec:comp}.
+Appendix~\ref{sec:comp}.
 \end{remark}
 
 \begin{table}[ht]
@@ -1035,8 +1069,9 @@ picture: the zeros enter as singularities of the single-particle input, while th
 contributes its own critical singularities on top, and those are computable.
 \item No one-variable partition function of this family can contain more analytic
 information than $P$ itself. Genuinely new invariants must either weight the
-\emph{shape} of histories (two-variable partition functions,
-Problem~\ref{prob:twovar}) or couple to the additive world (\S\ref{sec:bridge}).
+\emph{shape} of histories---realized in \S\ref{sec:redshift} by the depth-redshift
+generating function $G(s,z)$ and in \S\ref{sec:loops} by the $1/N$ loop-quantized
+ladder $Z_N(s)$---or couple to the additive world (Appendix~\ref{sec:bridge}).
 \end{enumerate}
 
 \subsection{The new singularities: tree zeros}
@@ -1674,6 +1709,848 @@ $0.754 + 7.77i$.}
 \end{figure}
 
 %======================================================================
+\section{Quantum fiber dynamics, Hopf structure, and \texorpdfstring{$1/N$}{1/N} loop quantization}
+\label{sec:quantum_loops}
+
+The static thermodynamics of \S\S\ref{sec:trees}--\ref{sec:analytic} counts microstates
+on each fixed-energy fiber $\cT_n = \{\tau \in \cT : \lfloor \tau \rfloor = n\}$
+without assigning local dynamics between them. In this section we equip the space of
+prime constructions with three exact structural layers: (i)~local gauge moves
+$(\alpha, \sigma)$ and a quantum fiber Hamiltonian $H_n$ on $\mathcal{H}_n = \ell^2(\cT_n)$
+(\S\ref{sec:fiber_dynamics}); (ii)~a unary-contracting Connes--Kreimer Hopf algebra and
+internal-propagator depth-redshift deformation (\S\ref{sec:redshift}); and (iii)~an
+all-loop Dyson--Schwinger quantization whose discrete $h = -1/N$ ladder linearizes to
+the radial Coulomb--Whittaker equation and unifies primes, words, and trees via
+Pauli-excluding stacks (\S\ref{sec:loops}). Throughout this section we use the compact
+prime-construction notation $\tau = \langle a, b\rangle$ (synonymous with $a \boxtimes b$)
+and shadow $\lfloor \tau \rfloor \equiv N(\tau)$. Every algebraic and combinatorial
+theorem below has been formally machine-checked in Lean~4 with zero \texttt{sorry}
+(Appendix~\ref{app:lean}).
+
+\subsection{Quotient diamond, Feynman symmetry factors, and quantum fiber dynamics}
+\label{sec:fiber_dynamics}
+
+Two elementary local moves generate the coarse-graining quotients of \S\ref{sec:square}
+on every fiber $\cT_n$: the \emph{Pachner rotation} (local reassociation)
+\[
+\alpha\colon \langle \langle a, b \rangle, c \rangle
+\;\longleftrightarrow\;
+\langle a, \langle b, c \rangle \rangle
+\]
+applied at any internal edge, and the \emph{chirality swap} (local transposition)
+\[
+\sigma\colon \langle a, b \rangle
+\;\longleftrightarrow\;
+\langle b, a \rangle
+\]
+applied at any internal vertex. Both moves conserve the shadow $\lfloor \tau \rfloor$
+and leaf count $|\tau| = \Omega(n)$.
+
+\begin{theorem}[Quotient diamond]\label{thm:quotient_diamond}
+Let $\sim_\alpha$, $\sim_\sigma$, and $\sim_{\alpha,\sigma}$ denote the equivalence
+relations on $\cT$ generated by Pachner rotations, chirality swaps, and both moves
+together. For all $\tau_1, \tau_2 \in \cT$:
+\begin{enumerate}
+\item $\tau_1 \sim_\alpha \tau_2 \iff \mathrm{word}(\tau_1) = \mathrm{word}(\tau_2)$;
+each $\alpha$-component is the $1$-skeleton of the Stasheff associahedron
+$K_{\Omega(n)-1}$ of size $C_{\Omega(n)-1}$.
+\item $\tau_1 \sim_\sigma \tau_2 \iff \pi_\cB(\tau_1) = \pi_\cB(\tau_2)$;
+each $\sigma$-component is the planar-embedding fiber $\operatorname{Emb}(b) = \pi_\cB^{-1}(b)$
+of a unique unordered bush $b \in \cB_n$.
+\item $\tau_1 \sim_{\alpha,\sigma} \tau_2 \iff \mathrm{word}(\tau_1)$ is a permutation
+of $\mathrm{word}(\tau_2) \iff \lfloor \tau_1 \rfloor = \lfloor \tau_2 \rfloor$;
+in particular, the full fiber graph on $\cT_n$ is connected for every $n \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Rotating every left-leaning branch rightward reduces any tree to its right comb
+without altering $\mathrm{word}(\tau)$; conversely, every $\alpha$-move preserves
+$\mathrm{word}(\tau)$. (2)~Recursively ordering children via a total structural order
+on $\cT$ produces a canonical representative $\mathrm{canon}(\tau)$ invariant under
+$\sigma$ and reachable by finitely many swaps. (3)~Combining $\alpha$ and $\sigma$
+realizes every adjacent transposition on the right comb via
+$\langle a, \langle b, c\rangle\rangle \xrightarrow{\alpha}
+\langle\langle a, b\rangle, c\rangle \xrightarrow{\sigma}
+\langle\langle b, a\rangle, c\rangle \xrightarrow{\alpha}
+\langle b, \langle a, c\rangle\rangle$, generating the full symmetric group on the leaf
+word; conversely, both moves preserve the leaf multiset, hence the shadow by unique
+factorization. (Machine-verified in \texttt{Bridge1\_Geometry.lean}:
+\texttt{rotEquiv\_iff\_leafWord\_eq}, \texttt{swapEquiv\_iff\_canonBush\_eq},
+\texttt{rotSwapEquiv\_iff\_perm}.)
+\end{proof}
+
+Each unordered bush $b \in \cB_n$ has $\Omega(n) - 1$ internal vertices. Let
+$\operatorname{sym}(b)$ be the number of internal vertices of $b$ whose two subtrees
+are isomorphic in $\cB$, so the automorphism group of $b$ has order
+$|\operatorname{Aut}(b)| = 2^{\operatorname{sym}(b)}$.
+
+\begin{theorem}[Feynman symmetry factor and elimination of Otter's term]
+\label{thm:feynman_sym}
+For every unordered bush $b \in \cB_n$,
+\begin{equation}\label{eq:feynman_orbit}
+|\operatorname{Emb}(b)| \cdot |\operatorname{Aut}(b)| \;=\; 2^{\Omega(n) - 1}.
+\end{equation}
+Consequently:
+\begin{enumerate}
+\item For every squarefree $n$, $\operatorname{sym}(b) = 0$ for all $b \in \cB_n$, so
+the swap gauge group acts freely and $|\operatorname{Emb}(b)| = 2^{\omega(n)-1}$.
+\item Weighting each bush by its Feynman symmetry factor $1/|\operatorname{Aut}(b)|$
+defines the groupoid cardinality
+$g_{\mathrm{Feyn}}(n) = \sum_{b \in \cB_n} |\operatorname{Aut}(b)|^{-1}
+= 2^{1 - \Omega(n)}\, g_\cT(n)$, whose Dirichlet series satisfies
+\begin{equation}\label{eq:feyn_dse}
+Z_{\mathrm{Feyn}}(s) \;=\; P(s) + \tfrac{1}{2}\, Z_{\mathrm{Feyn}}(s)^2
+\;=\; 1 - \sqrt{1 - 2P(s)},
+\end{equation}
+eliminating Otter's argument-doubling correction $\tfrac{1}{2} Z_\cB(2s)$ in
+Theorem~\ref{thm:funceq} identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At an asymmetric internal vertex $\langle l, r\rangle$ ($\pi_\cB(l) \neq \pi_\cB(r)$),
+the two planar orderings are disjoint, doubling the embedding count while leaving
+$|\operatorname{Aut}|$ unchanged; at a symmetric internal vertex ($\pi_\cB(l) = \pi_\cB(r)$),
+swapping leaves the embedding set invariant while multiplying $|\operatorname{Aut}|$ by $2$.
+Induction on the tree size gives~\eqref{eq:feynman_orbit}. For squarefree $n$, the two
+children of every internal vertex have disjoint leaf multisets, hence distinct bushes,
+forcing $\operatorname{sym}(b) = 0$. Summing~\eqref{eq:feynman_orbit} divided by
+$2^{\Omega(n)-1}|\operatorname{Aut}(b)|$ over $b \in \cB_n$ yields
+$g_{\mathrm{Feyn}}(n) = 2^{1-\Omega(n)} g_\cT(n)$; since $Z_\cT(s) = P(s) + Z_\cT(s)^2$,
+substituting $Z_{\mathrm{Feyn}}(s) = 2\,Z_\cT(s;\, P \mapsto P/2)$ gives~\eqref{eq:feyn_dse}.
+(Machine-verified: \texttt{feynman\_symmetry\_factor\_identity},
+\texttt{squarefree\_free\_gauge\_action}.)
+\end{proof}
+
+\physread Repeated primes are bosonic stabilizers: they are the sole source of
+nontrivial symmetry factors $|\operatorname{Aut}(b)| > 1$, which simultaneously produce
+Otter's $Z_\cB(2s)$ term and explain why the naive ordered-diagonal formula of OEIS
+A375120 first overcounted $g_\cB(n)$ at $n = 144 = 2^4 \cdot 3^2$ ($42$ against the
+true $41$, Remark~\ref{rem:newseq}).
+
+Passing to the fiber Hilbert space $\mathcal{H}_n = \ell^2(\cT_n)$, define the
+\emph{chirality Laplacian} $L_\sigma = \sum_{v \in \mathrm{int}} (I - \sigma_v)$
+(where $\sigma_v$ swaps the two children of internal vertex $v$) and the
+\emph{Pachner Laplacian} $L_\alpha$ (graph Laplacian of the $\alpha$-move adjacency on
+$\cT_n$).
+
+\begin{theorem}[Exact spectrum and Bose--Fermi exchange gap of $L_\sigma$]
+\label{thm:chirality_spectrum}
+On every fiber $\mathcal{H}_n$:
+\begin{enumerate}
+\item $L_\sigma$ is block-diagonal over bush fibers $\operatorname{Emb}(b)$ and its
+spectrum lies entirely in the nonnegative even integers $\{0, 2, 4, \dots\}$, with
+spectral gap exactly $\Delta_\sigma = 2$ whenever $|\operatorname{Emb}(b)| > 1$.
+\item At every symmetric internal node $\langle \tau_L, \tau_L \rangle$, the root swap
+$\sigma_{\mathrm{root}}$ commutes with the subtree Laplacian $L_{\mathrm{sub}} =
+L_{\sigma, L} \otimes I + I \otimes L_{\sigma, L}$ and splits
+$\mathcal{H}_L \otimes \mathcal{H}_L = \operatorname{Sym}^2(\mathcal{H}_L) \oplus
+\Lambda^2(\mathcal{H}_L)$ with an exact $+2$ Bose--Fermi exchange gap: for eigenpairs
+$(L_{\sigma,L}\psi_i = \lambda_i\psi_i)$, the symmetric state
+$|\psi_i\psi_j\rangle + |\psi_j\psi_i\rangle$ has eigenvalue $\lambda_i + \lambda_j$,
+while the antisymmetric state $|\psi_i\psi_j\rangle - |\psi_j\psi_i\rangle$ has
+eigenvalue $\lambda_i + \lambda_j + 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By structural induction on $b \in \cB_n$. At an asymmetric root $b = \{b_L, b_R\}$,
+$\operatorname{Emb}(b)$ splits into two isomorphic copies exchanged by
+$\sigma_{\mathrm{root}}$; symmetric and antisymmetric superpositions of subtree
+eigenpairs have eigenvalues $\lambda_L + \lambda_R$ and $\lambda_L + \lambda_R + 2$.
+At a symmetric root $b = \{b_L, b_L\}$, $\sigma_{\mathrm{root}}$ acts as tensor swap on
+$\mathcal{H}_L \otimes \mathcal{H}_L$, commuting with $L_{\mathrm{sub}}$ and acting as
+$+1$ on $\operatorname{Sym}^2$ (shift $0$) and $-1$ on $\Lambda^2$ (shift $+2$).
+Since leaves carry eigenvalue $0$, every eigenvalue is a sum of $0$'s and $2$'s.
+(Machine-verified: \texttt{swapOp\_commutes\_subLaplacian},
+\texttt{asymNode\_even\_eigenpair}, \texttt{symNode\_bose\_fermi\_splitting}.)
+\end{proof}
+
+Now couple both gauge sectors into the full \emph{fiber Hamiltonian}
+\begin{equation}\label{eq:fiber_ham}
+H_n \;=\; L_\alpha + L_\sigma \qquad \text{on } \mathcal{H}_n = \ell^2(\cT_n).
+\end{equation}
+Because $\alpha$ and $\sigma$ act purely on planar binary topology while carrying leaf
+labels passively, $H^{(k)}$ on any squarefree fiber with $\omega(n) = k$ commutes with
+the $S_k$ leaf-permutation representation. For a general integer $n = \prod_i p_i^{a_i}$
+with $\Omega(n) = k$, identifying indistinguishable prime leaves embeds $\mathcal{H}_n$
+canonically as the bosonic Young-subgroup invariant subspace
+\begin{equation}\label{eq:young_subspace}
+\mathcal{H}_n \;\cong\; \bigl(\mathcal{H}^{(k)}\bigr)^{Y_n},
+\qquad Y_n = \prod_i S_{a_i},
+\end{equation}
+so $\operatorname{Spec}(H_n) \subseteq \operatorname{Spec}(H^{(k)})$ identically.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fiber_chaos.pdf}
+\caption{Quantum dynamics of the fiber Hamiltonian $H_n = L_\alpha + L_\sigma$.
+\textbf{(a)}~Desymmetrized bulk level-spacing ratio distribution $P(r)$ on
+$\mathcal{H}_{2^9}$ ($\dim = C_8 = 1430$, $N = 1142$ parity-resolved spacings):
+time-reversal-invariant $H_{2^9}$ matches GOE ($\langle r \rangle = 0.5135$ vs.\
+GOE $0.5307$ and Poisson $0.3863$~\cite{atas2013}), while threading a chiral phase
+flux $\theta = \pi/3$ shifts $\langle r\rangle$ to $0.5560$ toward GUE ($0.5996$).
+\textbf{(b)}~Critical $1/k$ gap closing of $\Delta(H_n)$ for prime powers $2^k$
+($k = 3,\dots,9$, $\Delta \sim 8.3/k$) and mixed fibers $2^{k-1}\cdot 3$
+($k = 2,\dots,6$, $\Delta \sim 3.1/k$), contrasting with the rigid gap
+$\Delta_\sigma = 2$ of the uncoupled chirality sector.}
+\label{fig:fiber_chaos}
+\end{figure}
+
+Exact diagonalization of $H_n$ reveals a striking transition from the integrable
+even-integer chirality sector $L_\sigma$ to chaotic, gapless quantum dynamics when
+rotations and swaps are coupled (Figure~\ref{fig:fiber_chaos}):
+\begin{itemize}
+\item \textbf{GOE $\to$ GUE level repulsion.} On $\mathcal{H}_{2^9}$ ($\dim = C_8 = 1430$),
+resolving the exact global mirror parity $M\colon \langle a, b\rangle \mapsto
+\langle M(b), M(a)\rangle$ yields a bulk spacing ratio
+$r_j = \min(\delta_j, \delta_{j+1})/\max(\delta_j, \delta_{j+1})$~\cite{atas2013} of
+$\langle r\rangle = 0.5135$ across $N = 1142$ bulk spacings (even sector $0.5136$, odd
+sector $0.5134$), closely matching the GOE prediction ($0.5307$) and cleanly rejecting
+Poisson integrability ($0.3863$). Weighting directed rotations by a chiral flux
+$e^{\pm i\theta}$ ($\theta = \pi/3$) breaks time-reversal symmetry and pushes the ratio
+to $\langle r\rangle = 0.5560$, moving toward GUE ($0.5996$).
+\item \textbf{Critical $1/k$ gap closing.} Unlike the gapped chirality Laplacian
+($\Delta_\sigma = 2$), the coupled Hamiltonian $H_n$ closes its spectral gap
+algebraically: for $2^k$ ($k = 3,\dots,9$), $\Delta(2^k) = 4.000,\allowbreak\, 2.209,\allowbreak\,
+1.770,\allowbreak\, 1.432,\allowbreak\, 1.195,\allowbreak\, 1.023,\allowbreak\, 0.894$ ($\sim 8.3/k$); for
+$2^{k-1}\cdot 3$ ($k = 2,\dots,6$), $\Delta(2^{k-1}\cdot 3) = 2.000,\allowbreak\, 1.268,\allowbreak\,
+0.871,\allowbreak\, 0.658,\allowbreak\, 0.529$ ($\sim 3.1/k$).
+\end{itemize}
+
+Because $H_n$ is a connected graph Laplacian (Theorem~\ref{thm:quotient_diamond}), its
+unique zero-energy ground state is the uniform superposition
+$|\Psi_n\rangle = g_\cT(n)^{-1/2} \sum_{\tau \in \cT_n} |\tau\rangle$. Partitioning
+every composite tree at its root merge $\tau = \langle \tau_L, \tau_R\rangle$ yields an
+exact entanglement-entropy recursion for the configurational entropy $S_\cT(n)$.
+
+\begin{theorem}[Exact root-cut entanglement decomposition]\label{thm:entanglement}
+For every composite integer $n \ge 4$, the uniform ground state $|\Psi_n\rangle$ has
+exact Schmidt decomposition across the root merge
+\[
+|\Psi_n\rangle \;=\; \sum_{\substack{d \mid n \\ 1 < d < n}}
+\sqrt{p_n(d)}\, |\Psi_d\rangle \otimes |\Psi_{n/d}\rangle,
+\qquad
+p_n(d) \;=\; \frac{g_\cT(d)\, g_\cT(n/d)}{g_\cT(n)},
+\]
+with exact Schmidt rank $\tau(n) - 2$ (where $\tau(n)$ is the divisor count). Its
+bipartite von Neumann entanglement entropy
+$S_{\mathrm{ent}}(\rho_L(n)) = -\sum_{1<d<n} p_n(d)\log p_n(d)$ satisfies the exact
+recursive decomposition
+\begin{equation}\label{eq:root_entanglement}
+S_\cT(n) \;=\; S_{\mathrm{ent}}(\rho_L(n))
+\;+\; \sum_{\substack{d \mid n \\ 1 < d < n}}
+p_n(d)\bigl(S_\cT(d) + S_\cT(n/d)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $\cT_n = \bigsqcup_{1<d<n,\, d\mid n} (\cT_d \times \cT_{n/d})$ and the states
+$|\Psi_d\rangle$ are orthonormal across distinct $d$, the displayed sum is already in
+Schmidt form with weights $p_n(d) > 0$ summing to $1$. Substituting
+$-\log p_n(d) = \log g_\cT(n) - \log g_\cT(d) - \log g_\cT(n/d)$ into
+$S_{\mathrm{ent}}(\rho_L(n))$ immediately yields~\eqref{eq:root_entanglement}.
+(Machine-verified: \texttt{rootCut\_entanglement\_decomposition}.)
+\end{proof}
+
+%----------------------------------------------------------------------
+\subsection{Binary Connes--Kreimer Hopf algebra, KMS criticality, and depth-redshift UV cure}
+\label{sec:redshift}
+
+In the standard Connes--Kreimer Hopf algebra of rooted trees~\cite{conneskreimer},
+pruning one child of a binary internal node leaves a unary node outside $\cT$. To stay
+strictly closed within planar binary prime constructions, we contract every resulting
+unary node to its surviving child.
+
+\begin{definition}[Binary-contraction and vertical-slice coproducts]
+Let $\mathcal{H}_{\mathrm{PL}} = \mathbb{Q}[\cT]$ be the commutative polynomial algebra
+generated by prime constructions (whose monomials are forests of trees), graded by leaf
+count $|\tau|$ and multiplicative energy $\lfloor \tau \rfloor$.
+\begin{enumerate}
+\item For $\tau \in \cT$ and any subset $c \subseteq \mathrm{leaves}(\tau)$ of
+\emph{pruned} leaves, let $P_c(\tau)$ be the forest of maximal subtrees of $\tau$ whose
+leaves all lie in $c$, and let $R_c(\tau)$ be the binary tree obtained by deleting $c$
+and recursively contracting every internal vertex with only one surviving child (or the
+empty unit $1$ if $c = \mathrm{leaves}(\tau)$). Define the \emph{binary-contraction
+coproduct}
+\[
+\Delta_{\mathrm{bin}}(\tau)
+\;=\; \sum_{c \subseteq \mathrm{leaves}(\tau)} P_c(\tau) \otimes R_c(\tau)
+\;=\; \tau \otimes 1 + 1 \otimes \tau +
+\sum_{\emptyset \subsetneq c \subsetneq \mathrm{leaves}(\tau)} P_c(\tau) \otimes R_c(\tau).
+\]
+\item For $0 \le i \le |\tau|$, let $(\tau_{<i}, \tau_{\ge i})$ be the pair of binary
+trees obtained by slicing $\tau$ vertically between leaf $i$ and leaf $i+1$ and
+contracting unary nodes on each side. Define the \emph{vertical-slice coproduct}
+$\Delta_{\mathrm{split}}(\tau) = \sum_{i=0}^{|\tau|} \tau_{<i} \otimes \tau_{\ge i}$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Binary Connes--Kreimer Hopf algebra and vertical-slice coalgebra]
+\label{thm:hopf}
+\leavevmode
+\begin{enumerate}
+\item $(\mathcal{H}_{\mathrm{PL}}, \Delta_{\mathrm{bin}})$ is a connected graded
+Hopf algebra: $\Delta_{\mathrm{bin}}$ is strictly coassociative,
+\[
+(\Delta_{\mathrm{bin}} \otimes \mathrm{id})\circ \Delta_{\mathrm{bin}}
+\;=\;
+(\mathrm{id}\otimes \Delta_{\mathrm{bin}})\circ \Delta_{\mathrm{bin}},
+\]
+conserves both leaf count and multiplicative shadow
+($\lfloor P_c(\tau)\rfloor \cdot \lfloor R_c(\tau)\rfloor = \lfloor \tau\rfloor$), and
+is non-cocommutative while distinguishing parenthesizations:
+$\Delta_{\mathrm{bin}}(\langle\langle 2,3\rangle,5\rangle) \neq
+\Delta_{\mathrm{bin}}(\langle 2,\langle 3,5\rangle\rangle)$.
+\item On the multiplicative character $\phi_s(\tau) = \lfloor \tau \rfloor^{-s}$, the
+antipode convolution satisfies
+\[
+\sum_{c \subseteq \mathrm{leaves}(\tau)}
+(-1)^{|P_c(\tau)|} \lfloor P_c(\tau)\rfloor^{-s} \lfloor R_c(\tau)\rfloor^{-s} \;=\; 0
+\]
+for every $\tau \in \cT$; hence the shadow of the antipode $S_{\mathrm{bin}}$ is the
+classical Liouville function $\lambda(n) = (-1)^{\Omega(n)}$.
+\item The vertical-slice coproduct $\Delta_{\mathrm{split}}$ is coassociative,
+energy-conserving, and intertwines $\pi_\cW\colon \cT \to \cW$ with word deconcatenation.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Coassociativity of $\Delta_{\mathrm{bin}}$ follows by structural induction on
+$3$-colorings $(A, B, C)$ of the leaves of $\tau$: projecting $(A, B)$ first and then
+splitting $A$ from $B$ produces the exact same ordered triple of pruned forests and
+contracted trunk as splitting $A$ first and then projecting $B$ from $C$. Energy
+conservation, non-equality on $\langle\langle 2,3\rangle,5\rangle$ vs.\
+$\langle 2,\langle 3,5\rangle\rangle$, the Liouville antipode identity, and the
+coassociativity and word homomorphism of $\Delta_{\mathrm{split}}$ follow likewise by
+structural induction. (All parts machine-verified in \texttt{Bridge2\_Hopf.lean}; see
+Table~\ref{tab:lean_ledger}.)
+\end{proof}
+
+\begin{remark}[KMS criticality dichotomy across the coarse-graining square]
+\label{rem:kms}
+The attainability dichotomy of Theorem~\ref{thm:ladder} translates directly into the
+von Neumann algebra type of the critical KMS$_\beta$ state at $\beta = \beta_H$
+(Table~\ref{tab:kms}). For the Bost--Connes system $\zeta(\beta)$~\cite{bostconnes} and
+the Cuntz--Toeplitz word gas $\cW$ ($\mathcal{T}_\infty \to \mathcal{O}_\infty$), the
+partition function diverges at a pole, forcing the KMS state to escape the Type~I Fock
+representation into a Type~III$_1$ factor. By contrast, the prime-construction gas $\cT$
+converges at $\beta_H = \sigma^*$ with $Z_\cT(\sigma^*) = \tfrac12 < \infty$: the
+normalized Gibbs weights $p_\tau(\sigma^*) = 2 \lfloor\tau\rfloor^{-\sigma^*}$ still
+define a \emph{normal, faithful Type~I equilibrium state} directly at $\beta_H$, even
+though both its mean energy
+$U(\beta) = -\partial_\beta \log Z_\cT(\beta) \sim
+\sqrt{|P'(\sigma^*)|}\,(\beta - \sigma^*)^{-1/2}$ and its von Neumann entropy
+$S_{\mathrm{vN}}(\beta)$ diverge at $\sigma^*$.
+\end{remark}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+system & operator algebra / gas & $\beta_H$ & $Z(\beta_H)$ & singularity & critical KMS state \\
+\midrule
+$\cM$ ($\zeta$) & Bost--Connes~\cite{bostconnes} & $1$ & $\infty$ & simple pole & Type~III$_1$ escape \\
+$\cW$ & Cuntz--Toeplitz $\mathcal{T}_\infty \to \mathcal{O}_\infty$ & $1.3994\dots$ & $\infty$ & simple pole & Type~III$_1$ escape \\
+$\cT$ & prime-construction gas & $2.5974\dots$ & $\tfrac{1}{2} < \infty$ & $\sqrt{1 - 4P}$ & normal Type~I ($U, S_{\mathrm{vN}} = \infty$) \\
+\bottomrule
+\end{tabular}
+\caption{Critical KMS$_\beta$ behavior along the coarse-graining ladder.}
+\label{tab:kms}
+\end{table}
+
+We now show that weighting each internal coalescence vertex by a propagator shadow
+factor $\lfloor \tau_v \rfloor^{-z}$ yields an exact two-variable generating function
+that solves the shape-sensitive deformation problem (Question~\ref{prob:twovar}) and
+completely cures the Hagedorn wall.
+
+\begin{theorem}[Depth-redshift identity and UV cure of the Hagedorn wall]
+\label{thm:redshift}
+For every prime construction $\tau \in \cT$, let $\operatorname{int}(\tau)$ denote its
+set of internal vertices (including the root when $\tau$ is composite), let $\tau_v$ be
+the subtree rooted at $v$, and let $d_\tau(e) \ge 0$ be the depth of leaf $e$ from the
+root. Then
+\begin{equation}\label{eq:depth_redshift_id}
+\prod_{v \in \operatorname{int}(\tau)} \lfloor \tau_v \rfloor
+\;=\;
+\prod_{e \in \operatorname{leaves}(\tau)} p(e)^{d_\tau(e)}.
+\end{equation}
+Consequently, the internal-propagator partition function
+\begin{equation}\label{eq:G_def}
+G(s, z) \;=\; \sum_{\tau \in \cT} \lfloor \tau \rfloor^{-s}
+\prod_{v \in \operatorname{int}(\tau)} \lfloor \tau_v \rfloor^{-z}
+\;=\; \sum_{\tau \in \cT} \prod_{e \in \operatorname{leaves}(\tau)}
+p(e)^{-(s + z\, d_\tau(e))}
+\end{equation}
+obeys the exact shifted Dyson--Schwinger functional equation
+\begin{equation}\label{eq:G_shift}
+G(s, z) \;=\; P(s) + G(s + z, z)^2.
+\end{equation}
+For every $z > 0$, $G(s, z)$ extends holomorphically to the entire half-plane
+$\operatorname{Re} s > 1$, completely eliminating the Hagedorn singularity
+$\sigma^* = 2.5974\dots$ (Figure~\ref{fig:loop_laguerre}(b)).
+\end{theorem}
+
+\begin{proof}
+Each leaf $e$ with prime label $p(e)$ lies in the subtree $\tau_v$ of precisely its
+$d_\tau(e)$ strict internal ancestors $v \in \operatorname{int}(\tau)$, proving
+\eqref{eq:depth_redshift_id} by structural induction on $\tau = \langle l, r\rangle$
+(machine-verified in \texttt{Bridge2\_Hopf.lean}; see Table~\ref{tab:lean_ledger}). For
+a composite tree
+$\tau = \langle l, r\rangle$, every leaf in $l$ and $r$ increases its depth by $1$,
+contributing an extra factor $p(e)^{-z}$ that shifts $s \mapsto s + z$ in both child
+factors and yields~\eqref{eq:G_shift}. Finally, fix any $z > 0$ and $\sigma_0 > 1$.
+Since $P(\sigma + kz) \to 0$ as $k \to \infty$, choose $K \in \NN$ such that
+$P(\sigma_0 + Kz) < \tfrac14$. For $\operatorname{Re} s \ge \sigma_0 + Kz$, termwise
+comparison with the $z = 0$ tree series gives $|G(s, z)| \le Z_\cT(\sigma_0 + Kz) <
+\tfrac12$, so $G(\cdot, z)$ is holomorphic on $\operatorname{Re} s > \sigma_0 + Kz$.
+Iterating~\eqref{eq:G_shift} backward $K$ times expresses $G(s, z)$ as a polynomial in
+$P(s), P(s+z), \dots, P(s+(K-1)z)$ and $G(s + Kz, z)$, all holomorphic on
+$\operatorname{Re} s > \sigma_0$. Since $\sigma_0 > 1$ was arbitrary, $G(s, z)$ is
+holomorphic on all of $\operatorname{Re} s > 1$.
+\end{proof}
+
+%----------------------------------------------------------------------
+\subsection{Loop Dyson--Schwinger equation, Coulomb--Whittaker linearization, and the \texorpdfstring{$1/N$}{1/N} Pauli-stack ladder}
+\label{sec:loops}
+
+The tree-level self-consistency equation $Z = P + Z^2$ is the $h = 0$ limit of the
+zero-dimensional cubic Dyson--Schwinger loop equation
+\begin{equation}\label{eq:loop_dse}
+Z(P, h) \;=\; P + Z(P, h)^2 + h\, P^2 \frac{\partial Z}{\partial P},
+\end{equation}
+where $h$ counts loops (vertex-to-leaf Wick contractions in $\phi^3$ perturbation
+theory). Expanding $Z(P, h) = \sum_{k \ge 1} \sum_{L \ge 0} c_{k, L}\, P^k h^L$ defines
+the triangular integer table
+\[
+c_{1,0} = 1, \quad c_{1,L} = 0\ (L \ge 1), \qquad
+c_{k,L} = \sum_{j=1}^{k-1}\sum_{r=0}^{L} c_{j,r}\, c_{k-j, L-r}
++ (k-1)\, c_{k-1, L-1}.
+\]
+Write $Z_L(P) = \sum_{k \ge 1} c_{k, L}\, P^k$ for the $L$-loop generating function.
+
+\begin{theorem}[Loop expansion and exact $1$-loop branch-cut cancellation]
+\label{thm:loop_expansion}
+\leavevmode
+\begin{enumerate}
+\item \emph{Tree level ($L = 0$):} $c_{k+1, 0} = C_k$ and
+$Z_0(P) = \tfrac{1}{2}\bigl(1 - \sqrt{1 - 4P}\bigr)$.
+\item \emph{Diagonal truncation and Gevrey-$1$ divergence:} $c_{k, L} = 0$ for all
+$L \ge k$, while the maximal-loop coefficients satisfy $c_{k+1, k} = k!$ for all
+$k \ge 0$.
+\item \emph{Exact $1$-loop branch-cut cancellation:} The square-root branch cut of
+$Z_0(P)$ cancels identically at one loop, leaving the rational function
+\begin{equation}\label{eq:Z1_exact}
+Z_1(P) \;=\; \frac{P^2}{1 - 4P}, \qquad c_{k+2, 1} \;=\; 4^k \quad (k \ge 0).
+\end{equation}
+\item \emph{Higher-loop double scaling:} At two loops,
+$Z_2(P) = P^3(2 - 3P)(1 - 4P)^{-5/2}$; generally, $Z_L(P)$ has leading singularity
+$(1 - 4P)^{-(3L-1)/2}$ as $P \to \tfrac14^-$, defining the Airy double-scaling variable
+$\zeta = (1 - 4P)\, h^{-2/3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Setting $h = 0$ recovers the Catalan recursion. Induction on $k$ yields $c_{k,L} = 0$
+for $L \ge k$ and reduces the diagonal $L = k-1$ to $c_{k+1,k} = k\, c_{k, k-1} = k!$.
+At order $h^1$, \eqref{eq:loop_dse} reads $(1 - 2Z_0) Z_1 = P^2 Z_0'$. Differentiating
+$Z_0 = P + Z_0^2$ gives $(1 - 2Z_0) Z_0' = 1$, and squaring $(1 - 2Z_0)^2 = 1 - 4P$
+yields $(1 - 4P) Z_1 = (1 - 2Z_0)^2 Z_1 = P^2 (1 - 2Z_0) Z_0' = P^2$, giving
+\eqref{eq:Z1_exact} directly. Order $h^2$ gives $(1 - 2Z_0) Z_2 = Z_1^2 + P^2 Z_1'
+= P^3(2 - 3P)(1 - 4P)^{-2}$, hence $Z_2 = P^3(2 - 3P)(1 - 4P)^{-5/2}$, and induction on
+$L \ge 2$ shows each loop order multiplies the singularity exponent by
+$(1 - 4P)^{-3/2}$. (Parts~(1)--(3) machine-verified in \texttt{Bridge3\_Loops.lean};
+see Table~\ref{tab:lean_ledger}.)
+\end{proof}
+
+\begin{theorem}[Exact Coulomb--Whittaker Schr\"odinger linearization]
+\label{thm:whittaker}
+In the inverse single-particle variable $w = 1/P$, the Riccati loop equation
+\eqref{eq:loop_dse} reads $h\,\partial_w Z + Z^2 - Z + w^{-1} = 0$. Under the
+Cole--Hopf substitution $Z = h\, u'/u$ followed by $\psi(w) = e^{-w/(2h)} u(w)$,
+\eqref{eq:loop_dse} is algebraically equivalent to the one-dimensional radial
+Coulomb--Whittaker Schr\"odinger equation ($\ell = 0$, energy $E = -\tfrac14$):
+\begin{equation}\label{eq:whittaker}
+h^2 \psi''(w) + \left(\frac{1}{w} - \frac{1}{4}\right)\psi(w) \;=\; 0.
+\end{equation}
+Its classical turning point $1/w = \tfrac14$ is identically the Hagedorn discriminant
+$P(s) = \tfrac14$ of the tree gas.
+\end{theorem}
+
+\begin{proof}
+Substituting $Z = h u'/u$ into $h Z' + Z^2 - Z + w^{-1} = 0$ cancels the quadratic
+$(u'/u)^2$ term identically and yields $h^2 u'' - h u' + w^{-1} u = 0$. Writing
+$u(w) = e^{w/(2h)} \psi(w)$ removes the first derivative and produces~\eqref{eq:whittaker}.
+(Machine-verified over an arbitrary commutative differential ring in
+\texttt{Bridge3\_Loops.lean}; see Table~\ref{tab:lean_ledger}.)
+\end{proof}
+
+\physread Equation~\eqref{eq:whittaker} is the radial $s$-wave hydrogenic Schr\"odinger
+equation with effective Planck constant $h$ and Coulomb potential $-1/w = -P(s)$. Its
+discrete Bohr bound states occur at $h = -1/N$ ($N \in \NN_{\ge 1}$), where the
+asymptotic loop series truncates to an exact rational function that unifies the entire
+coarse-graining hierarchy.
+
+\begin{theorem}[Quantized $1/N$ Laguerre ladder and Pauli-excluding stack realization]
+\label{thm:pauli_stack}
+Fix $N \in \NN_{\ge 1}$ and set $h = -1/N$ in~\eqref{eq:loop_dse}. Define polynomials
+$q_m, r_m \in \mathbb{Z}[x]$ recursively by $q_0 = r_0 = 1$ and
+\begin{equation}\label{eq:pauli_rec}
+q_{m+1}(x) \;=\; r_m(x) - (m+1)\, x\, q_m(x),
+\qquad
+r_{m+1}(x) \;=\; q_{m+1}(x) - (m+1)\, x\, r_m(x).
+\end{equation}
+Then:
+\begin{enumerate}
+\item \emph{Exact Laguerre derivatives and Riccati Wronskian:} For every $m \ge 0$, the
+polynomials $q_m(x) = m!(-x)^m L_m^{(0)}(1/x)$ and $r_m(x) = m!(-x)^m L_m^{(1)}(1/x)$
+(with $L_m^{(\alpha)}$ the associated Laguerre polynomials) satisfy
+$q_{m+1}' = -(m+1)^2 q_m$, $r_{m+1}' = -(m+1)(m+2) r_m$, and the exact Wronskian identity
+\begin{equation}\label{eq:riccati_wronskian}
+x^2\bigl(q_m' r_m - q_m r_m'\bigr)
+\;=\; r_m^2 - (1 + x)\, q_m r_m + (m + 1)\, x\, q_m^2.
+\end{equation}
+\item \emph{Exact rational solution and finite Stieltjes continued fraction:} Setting
+$x = P/N$ ($m = N - 1$), the unique formal power-series solution $Z_N(P) \in \mathbb{Q}[[P]]$
+of~\eqref{eq:loop_dse} at $h = -1/N$ with $Z_N(0) = 0$ is
+\begin{equation}\label{eq:Z_N_laguerre}
+Z_N(P) \;=\; P\,\frac{q_{N-1}(P/N)}{r_{N-1}(P/N)}
+\;=\; P\,\frac{L_{N-1}^{(0)}(N/P)}{L_{N-1}^{(1)}(N/P)}
+\;=\; \cfrac{P}{1 - \cfrac{s_1 P}{1 - \cfrac{s_2 P}{1 - \ddots - \cfrac{s_{2N-2} P}{1}}}},
+\end{equation}
+with exact Stieltjes weights $s_{2j-1} = s_{2j} = 1 - j/N$ ($j = 1, \dots, N-1$).
+\item \emph{Microscopic Pauli-excluding stack gas:} By Flajolet's continued-fraction
+theorem~\cite{flajolet1980}, $Z_N(P)$ is the exact partition function of prime
+constructions evaluated on a depth-bounded evaluation stack of capacity $N$ with
+Pauli-exclusion weights $(1 - d/N)$ at stack depth $d \in \{1,\dots,N-1\}$:
+\begin{itemize}
+\item $N = 1$ collapses identically to the single-particle prime gas, $Z_1(P) = P$;
+\item $N = 2$ gives $Z_2(P) = P + \frac{P^2}{2(1 - P)}$, whose pole $P(s) = 1$ is
+\emph{identically} the critical temperature $\sigma_\cW = 1.3994\dots$ of the Boltzmann
+word gas $\cW$;
+\item as $N \to \infty$, all $N - 1$ real simple poles of $Z_N(P)$ (located at
+$P_j^{(N)} = N / \xi_j^{(N)}$, where $\xi_j^{(N)}$ are the positive roots of
+$L_{N-1}^{(1)}$) condense onto the tree branch cut $[\tfrac14, +\infty)$, with the
+leading pole approaching $P = \tfrac14$ (i.e.\ $\sigma_{\mathrm{pole}}(N) \to \sigma^*$)
+with exact Airy edge scaling
+\begin{equation}\label{eq:airy_edge}
+P_{\min}^{(N)} - \frac{1}{4} \;\sim\; \frac{|a_1|}{4 \cdot 2^{2/3}}\, N^{-2/3}
+\qquad (|a_1| \approx 2.33811),
+\end{equation}
+where $a_1$ is the first negative zero of the Airy function $\operatorname{Ai}$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Induction on $m$ using~\eqref{eq:pauli_rec} establishes both derivative identities
+$q_{m+1}' = -(m+1)^2 q_m$ and $r_{m+1}' = -(m+1)(m+2) r_m$, which substitute directly
+into~\eqref{eq:riccati_wronskian} (machine-verified for all $m \ge 0$, together with the
+$N = 1, 2$ specializations, in \texttt{Bridge3\_Loops.lean}; see
+Table~\ref{tab:lean_ledger}).
+Dividing~\eqref{eq:riccati_wronskian} by $r_m^2$ and setting $x = P/N$ ($N = m+1$)
+gives $Z_N = P + Z_N^2 - N^{-1} P^2 \partial_P Z_N$, while the standard $2$-step
+contraction of~\eqref{eq:pauli_rec} yields the finite Stieltjes continued fraction
+\eqref{eq:Z_N_laguerre}. The Airy scaling~\eqref{eq:airy_edge} follows from Plancherel--Rotach
+asymptotics of the largest root of $L_{N-1}^{(1)}$, namely
+$\xi_{\max}^{(N)} = 4N - 2^{2/3}|a_1|\,N^{1/3} + O(1)$, so
+$P_{\min}^{(N)} = N/\xi_{\max}^{(N)} = \tfrac14 + \frac{|a_1|}{4\cdot 2^{2/3}} N^{-2/3}
++ O(N^{-1})$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/loop_laguerre.pdf}
+\caption{Loop quantization and depth-redshift regularization of the prime-construction
+gas. \textbf{(a)}~Leading real pole $\sigma_{\mathrm{pole}}(N)$ of the quantized
+$h = -1/N$ Laguerre partition function $Z_N(P(s))$: starting at the exact Boltzmann
+word-gas pole $\sigma_\cW = 1.3994$ ($N = 2$), the $N - 1$ Laguerre poles condense
+monotonically toward the tree Hagedorn temperature $\sigma^* = 2.5974$ as $N \to \infty$;
+the inset confirms the Airy $N^{-2/3}$ edge scaling~\eqref{eq:airy_edge}.
+\textbf{(b)}~Depth-redshift UV cure (Theorem~\ref{thm:redshift}): $G(\sigma, z) =
+P(\sigma) + G(\sigma + z, z)^2$ remains finite and holomorphic across the $z = 0$
+Hagedorn wall $\sigma^*$ down to $\sigma = 1^+$ for every $z > 0$.}
+\label{fig:loop_laguerre}
+\end{figure}
+
+%======================================================================
+\section{Open problems}\label{sec:open}
+
+\begin{question}[Tree-zero distribution: across $\operatorname{Re} s = 1$ and beyond]
+\label{prob:zeros}
+Proposition~\ref{prop:dense} proves that the real parts of tree zeros are dense in
+$[1, \sigma^{*}]$, Theorem~\ref{thm:density} settles their asymptotic density in
+substrips of $\operatorname{Re} s > 1$, Corollary~\ref{cor:totaldensity} evaluates
+the total density $D(1) = 0.1436\dots$, and \S\ref{sec:critstrip} certifies seven
+branch points strictly inside the critical strip $\tfrac12 < \operatorname{Re} s < 1$
+up to height $100$. Remaining: (a) critical-strip asymptotics: determine the
+asymptotic counting function of solutions to $P(s) = \tfrac14$ in
+$\tfrac12 < \operatorname{Re} s \le 1$ (where almost periodicity fails and the
+Riemann zeros on $\operatorname{Re} s = \tfrac12$ govern \eqref{eq:Pcont}), and
+explore whether roots exist on other sheets or for $0 < \operatorname{Re} s < \tfrac12$;
+(b) upgrade $D(1)$ to a boundary count: is the number of zeros with
+$\operatorname{Re} s > 1$ and $0 < t \le T$ asymptotic to $D(1)\,T$, or does
+accumulation near $\operatorname{Re} s = 1$ add a correction? (c) prove the
+diffraction and correlation laws of \S\ref{sec:spacings}: compute analytically the
+limiting Bragg amplitudes $\lim_{T\to\infty} N(T)^{-1}\sum e^{i t_j \log n}$ and the
+full-strip number variance without box truncation; (d) a Lee--Yang-type question: is
+there a natural deformation of the gas for which the branch points align on a line?
+(e) the same program for the level sets $P(s) = c$, $0 < c < 1$, of which the tree
+zeros are $c = \tfrac14$ and the Boltzmann-gas poles $c = 1$: the fugacity of
+Remark~\ref{rem:fugacity} realizes the family $c = 1/(4z)$.
+\end{question}
+
+\begin{question}[The cascade of the non-planar gas]\label{prob:cascade}
+The continuation
+\[
+Z_\cB(s) = 1 - \sqrt{1 - 2P(s) - Z_\cB(2s)}
+\]
+propagates each singularity of $Z_\cB$ at $s_0$ to potential singularities at
+$s_0/2, s_0/4, \dots$ and mixes them with those of $P$. Map this self-similar
+singularity structure; determine whether $Z_\cB$ has a natural boundary strictly to
+the right of $\operatorname{Re} s = 0$.
+\end{question}
+
+\begin{question}[Beyond the single-particle input and complex-plane pole condensation]
+\label{prob:twovar}
+Theorem~\ref{thm:redshift} resolves the original two-variable deformation question by
+showing that the depth-redshift partition function $G(s,z) = P(s) + G(s+z,z)^2$ weights
+an explicit shape statistic and removes the Hagedorn wall $\sigma^*$ for all $z > 0$,
+while Theorem~\ref{thm:pauli_stack} constructs the $1/N$ loop-quantized Laguerre ladder
+$Z_N(P(s))$. Two sharper problems now open: (a)~track the complex-$s$-plane trajectories
+of the $N - 1$ families of poles $P(s) = N/\xi_j^{(N)}$ of $Z_N(P(s))$ as $N \to \infty$
+and prove how they condense onto the branch cuts anchored at the tree zeros
+$P(s) = \tfrac14$ of \S\ref{sec:analytic}; (b)~study the complex-$s$ singularity
+landscape and critical-strip continuation of $G(s, z)$ as $z \to 0^+$.
+\end{question}
+
+\begin{question}[Continuum limit of the quantum fiber Hamiltonian and Birkhoff renormalization]
+\label{prob:quantum_continuum}
+In \S\ref{sec:fiber_dynamics}, $H_n = L_\alpha + L_\sigma$ displays parity-resolved GOE
+level repulsion and a $1/k$ critical gap on fibers of size $k = \Omega(n)$. Does
+$H_{2^k}$ admit a continuum conformal or matrix-model scaling limit as $k \to \infty$,
+and what is the exact scaling exponent of the bipartite root-cut entanglement entropy
+$S_{\mathrm{ent}}(\rho_L(n))$ in Theorem~\ref{thm:entanglement}? In parallel, can
+Connes--Kreimer Birkhoff factorization on the binary Hopf algebra
+$(\mathcal{H}_{\mathrm{PL}}, \Delta_{\mathrm{bin}})$ of Theorem~\ref{thm:hopf} be
+evaluated for non-multiplicative shape-dependent characters to renormalize the divergent
+energy $U(\sigma^*)$ at the Type~I critical point?
+\end{question}
+
+\begin{question}[History-sensitive totient]\label{prob:totient}
+Construct $\varphi^{\mathrm{tree}}$ as in Remark~\ref{rem:functions} (a $\boxtimes$-recursion
+descending to $\varphi\circ N$ that separates some equal-shadow pair), ideally with an
+inclusion--exclusion interpretation over subtrees.
+\end{question}
+
+\begin{question}[The full expression calculus and slicing degeneracies]\label{prob:calculus}
+\S\ref{sec:bridge} lets processes act on states, \S\ref{sec:slicing} builds
+two-dimensional slicing histories modulo $(A^{T})^{T} = A$, and \S\ref{sec:cost}
+equips the two-sorted expression grammar with a cost. Two structural questions remain:
+first, develop the \emph{rewriting theory} of the expression calculus---treating
+distributivity as a directed rewrite rule (an evaluation step) rather than an
+equation, studying normal forms and confluence, and relating them to Loday's grove
+addition~\cite{loday,brunoyasaki}; second, determine the asymptotic growth and
+generating function of the involutive slicing degeneracy $g_{\mathrm{slice}}(n)$ of
+Proposition~\ref{prop:involution}.
+\end{question}
+
+\begin{question}[The addition dividend]\label{prob:cost}
+Determine the behavior of $\delta(n) = A(n) - \|n\|$ (\S\ref{sec:cost}). We have seen
+that $\delta$ is superadditive and unbounded ($\delta(55^{k}) \ge k$). Is
+$\delta \equiv 0$ on powers of two (equivalently, $\|2^k\| = 2k$)? What is its average
+order? Is $\|n\|$ computable in time polynomial in $\log n$? And the structured
+refinement: quantify the \emph{cost of remembering}, the minimal cost of an expression
+whose multiplicative skeleton is constrained to a fixed corner of the coarse-graining
+square.
+\end{question}
+
+\begin{question}[Axiomatics of the bridge]\label{prob:axioms}
+Characterize the pair $(\cG, \alpha)$ abstractly: for which ``clustering worlds'' does
+Theorem~\ref{thm:assoc} hold with exactly $\approx_a$, and is $(\cG,\alpha)$
+universal among them?
+\end{question}
+
+\section*{Acknowledgments}
+
+During the preparation of this work the author used multiple AI systems for drafting,
+computation, and verification. The author reviewed, edited, and verified all content
+and takes full responsibility for it. All quantitative claims are independently
+reproducible from the accompanying code (see the data availability statement).
+
+\section*{Data and code availability}
+
+All computations in this paper are reproducible from the open-source
+\texttt{primeleaf} Python package (v0.4.0), figure scripts, and Lean~4 formalization at
+\url{https://github.com/gbarbalinardo/primeleaf}, archived on Zenodo at
+\url{https://doi.org/10.5281/zenodo.21252898}. The repository includes the
+computed tree zeros to height $5000$, the certified critical-strip roots to height
+$100$, the density curve, the figure-generation scripts (\texttt{scripts/make\_figures.py}
+and \texttt{scripts/make\_new\_figures.py}), a \texttt{pytest} verification suite, and
+the self-contained zero-\texttt{sorry} Lean~4 library in \texttt{lean/PrimeLeafLean/}
+(Appendix~\ref{app:lean}); the commands reproducing each part of
+Appendix~\ref{app:verification} are listed there.
+
+%======================================================================
+\appendix
+\section{Computational verification}\label{app:verification}
+
+All computations are reproducible from the accompanying \texttt{primeleaf} Python
+package (see the repository \texttt{README} for installation):
+\texttt{python -m primeleaf verify-combinatorics} reproduces the combinatorial
+checks below, \texttt{verify-zeta}, \texttt{constants}, and \texttt{thermodynamics}
+the identities, critical exponents, Delange constants, and equilibrium response
+curves, \texttt{verify-box} the argument-principle check, \texttt{slicing} the
+two-dimensional involutive slicing counts, and \texttt{census}, \texttt{dominance},
+\texttt{density}, \texttt{spacings}, and \texttt{diffraction} the branch-point
+census, dominance probabilities, spacings, and quasicrystal structure factor.
+
+\subsection{Combinatorial checks}
+
+For every $n \le 20000$: the closed formula of Proposition~\ref{prop:gT} agrees with a
+direct recursive enumeration $g_\cT(n) = [n \in \mathbb{P}] + \sum_{d \mid n,\, 1<d<n}
+g_\cT(d)\, g_\cT(n/d)$; the multinomial of Proposition~\ref{prop:gW} agrees with the
+first-letter recursion; and the unordered recursion of Proposition~\ref{prop:gB}
+reproduces the Wedderburn--Etherington numbers
+$1,1,1,2,3,6,11,23,46,98,207,451,983,2179$ at $n = 2^k$, $k \le 14$, as well as the
+hand-enumerated values $g_\cB(12)=2$, $g_\cB(24)=4$, $g_\cB(30)=3$. The original
+formula and program of OEIS entry A375120 used ordered pairs on the diagonal and
+first diverged from the unordered count at $n = 144$ ($42$ against the true $41$);
+following this comparison the entry was corrected in July 2026 and now lists the
+unordered counts to $n = 10000$ (Remark~\ref{rem:newseq}).
+
+\subsection{Analytic checks, constants, and Delange asymptotics}
+
+With $g_\cT(n)$, $g_\cB(n)$ enumerated for $n \le 20000$, partial sums of the
+Dirichlet series were compared with the closed/functional forms of
+Theorem~\ref{thm:funceq}:
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+series & $s$ & partial sum vs.\ closed form & difference \\
+\midrule
+$Z_\cT$ & $3$ & $0.225547637865\ldots$ vs.\ $0.225705704214\ldots$ & $-1.6\cdot10^{-4}$ (tail) \\
+$Z_\cT$ & $4$ & $0.084059063652\ldots$ vs.\ $0.084059066410\ldots$ & $-2.8\cdot10^{-9}$ \\
+$Z_\cT$ & $6$ & agreement & $-3.1\cdot10^{-18}$ \\
+$Z_\cB$ & $3$ & agreement & $-4.0\cdot10^{-7}$ \\
+$Z_\cB$ & $4$ & agreement & $-1.1\cdot10^{-11}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+the residual differences being exactly the truncation tails expected from the critical
+exponents. Constants (via \texttt{mpmath.primezeta} at 25--30 significant digits):
+\[
+\begin{aligned}
+\sigma^{*} &= 2.59738512713467162\dots, &\quad P'(\sigma^{*}) &= -0.230054805474\dots,\\
+\sigma_\cB &= 1.98847685180090810\dots, &\quad Z_\cB(\sigma_\cB) &= 1\ (\text{verified to } 10^{-6}),\\
+\sigma_\cW &= 1.39943332872633032\dots, &\quad P'(\sigma_\cW) &= -1.73115620186\dots,\\
+\rho_{\text{Kalm\'ar}} &= 1.72864723899818362\dots, &\quad P(2) &= 0.45224742004106550\dots
+\end{aligned}
+\]
+For Theorem~\ref{thm:delange}, the Delange leading constants evaluate to
+\[
+c_\cW = 0.412773237094\dots, \qquad
+c_\cT = 0.0520924007915\dots, \qquad
+c_\cB = 0.151802282202\dots
+\]
+Comparing against brute-force sums up to $x = 200000$ gives the ratios
+\begin{align*}
+\frac{\sum_{n\le x} g_\cW(n)}{c_\cW x^{\sigma_\cW}} &= 1.0006, \\
+\frac{\sum_{n\le x} g_\cT(n)\log n}{c_\cT x^{\sigma^{*}}(\log x)^{-1/2}} &= 1.0458
+  \quad\text{(raw sum ratio $1.0822$)}, \\
+\frac{\sum_{n\le x} g_\cB(n)\log n}{c_\cB x^{\sigma_\cB}(\log x)^{-1/2}} &= 1.0797
+  \quad\text{(raw sum ratio $1.1299$)},
+\end{align*}
+consistent with the expected $O(1/\log x)$ subleading
+corrections ($\log 200000 \approx 12.21$).
+
+For the classical bootstrap of Remark~\ref{rem:bootstrap} on the prime spectrum:
+Boltzmann counting, $P(\beta_H) = 2\log2 - 1$, gives
+$\beta_H = 2.14875116590273\dots$; Bose counting, solving
+$P(s) + 2\sum_{k\ge2} G(ks)/k = 2\log 2 - 1$ with $G$ computed by the
+argument-doubling cascade, gives $\beta_H = 2.30723145510135\dots$ with
+$G(\beta_H) = 0.6646652572\dots$
+
+\subsection{Tree zeros}
+
+The zeros of Table~\ref{tab:zeros} were located by a grid scan of
+$|P_{\le 20000}(s) - \tfrac14|$ (truncated prime sum, step $0.02$) over
+$[1.40, 2.70] \times [0.3, 50]$, followed by Newton polishing on the full
+$\texttt{primezeta}$ at 20 significant digits; each reported zero satisfies
+$|P(s) - \tfrac14| < 10^{-15}$. Direct contour integration of the argument principle
+$\frac{1}{2\pi i}\oint \frac{P'(s)}{P(s)-\tfrac14}\,ds$ around the boundary of
+$[1.26, 2.72] \times [0.3, 50]$ (\texttt{python -m primeleaf verify-box}) returns
+$5.000000000000001$, certifying that the five entries of Table~\ref{tab:zeros}
+exhaust all branch points in that rectangle. Extending the argument-principle
+certification across $\operatorname{Re} s = 1$ using the continuous horizontal
+M\"obius continuation (\texttt{primeleaf.zeros.prime\_zeta\_continued}) on
+$[0.55, 1.26] \times [0.3, 100]$ returns exact integer winding counts
+$2, 1, 3, 4$ across the four $25$-unit height bands ($10$ roots total, stored in
+\texttt{data/critical\_strip\_t100.txt} and listed in Table~\ref{tab:critstrip}),
+all polished to residuals below $10^{-15}$.
+
+\subsection{Zero census, density curve, and spacings}
+
+\emph{Census} (\S\ref{sec:density}, \S\ref{sec:spacings}, command
+\texttt{python -m primeleaf census}). The scan covers the interior-certified box
+$[1.26, 2.72] \times [0.3, 5000]$ with primes up to $2 \times 10^5$ (grid
+$0.02 \times 0.05$, seed threshold $0.09$, Newton polish on the full
+\texttt{primezeta} at 18 significant digits, residuals below $10^{-14}$): $595$
+branch points, real parts in $(1.2615,\, 2.5679)$, all below $\sigma^{*}$, listed in
+\texttt{data/zeros\_t5000.txt}. (The original scan started at $\sigma = 1.25$ without
+one-step boundary padding, so $[1.26, 2.72]$ is the interior-certified window; a
+padded re-check of $[1.25, 1.26) \times [0.3, 5000]$ locates one additional branch
+point at $1.25435155 + 4642.048578\,i$, matching the expected strip count.) The mean
+spacing is $8.3905$ against $2\pi/\log 2 = 9.0647$. The figures are produced by
+\texttt{scripts/make\_figures.py}.
+
+\emph{Density curve} (command \texttt{python -m primeleaf density}). Dominance
+probabilities from $10^6$ random-phase samples over the primes up to $2 \times 10^4$,
+for the first $200$ primes, with an analytic tail
+$\frac{1}{2\pi}\sum_{p > p_0}(\log p)\,\pi p^{-2\sigma} f_{\mathrm{loc}}$ (the tail
+never exceeds $0.001$):
+\[
+\begin{array}{c|cccccccc}
+\sigma & 1.30 & 1.26 & 1.20 & 1.10 & 1.05 & 1.02 & 1.01 & 1.00 \\ \hline
+D(\sigma) & 0.1162 & 0.1188 & 0.1223 & 0.1314 & 0.1372 & 0.1406 & 0.1421 & 0.1435
+\end{array}
+\]
+with, at $\sigma = 1.30$, $q_2 = 0.623$, $q_3 = 0.148$, $q_5 = 0.042$, $q_7 = 0.017$.
+The total density $D(1)$ was pinned by four independent seeds ($1.5 \times 10^6$
+samples each): $0.14363, 0.14341, 0.14367, 0.14352$, mean $0.14356$, standard
+deviation $0.00010$; we quote $D(1) = 0.1436$. Against the $T = 5000$ census,
+$5000 \cdot D(1.26) = 594.2$ matches the $595$ branch points in $[1.26, 2.72]$ to
+$0.14\%$, and $5000 \cdot D(1.30) = 581.2$ matches the $583$ branch points with
+$\operatorname{Re} s \ge 1.30$ to $0.31\%$; at $T = 500$, $500 \cdot D(1.30) = 58.1$
+matches the $59$ found in the earlier dedicated $t \le 500$ census.
+
+\emph{Spacings} (\S\ref{sec:spacings}, command \texttt{python -m primeleaf spacings}).
+From the $595$ ordinates, normalized to unit mean: coefficient of variation of the
+raw gaps $0.2585$ (GUE: $0.422$; Poisson: $1$); smallest normalized gap $0.0948$ (the
+pair $t = 3724.43,\ 3725.23$, at real parts $1.513$ and $1.358$); fraction below
+$s = \tfrac12$ equal to $0.0808$ (GUE: $0.112$; Poisson: $0.393$); number variance
+estimated on overlapping windows of length $L$ with step $L/4$:
+$\Sigma^2(1) = 0.198$, $\Sigma^2(2) = 0.268$, $\Sigma^2(5) = 0.572$,
+$\Sigma^2(10) = 0.701$, $\Sigma^2(20) = 1.061$, compared against exact GUE values
+$(0.344, 0.416, 0.509, 0.579, 0.650)$ and Poisson $(1, 2, 5, 10, 20)$. With $595$
+branch points and a census box truncated at $\operatorname{Re} s = 1.26$, these
+long-range variance figures are preliminary.
+
+\emph{Diffraction and slicing} (\S\ref{sec:spacings}, \S\ref{sec:slicing}, commands
+\texttt{python -m primeleaf diffraction} and \texttt{python -m primeleaf slicing}).
+The static structure factor $S(k) = \frac{1}{N}|\sum_j e^{ikt_j}|^2$ over the $595$
+ordinates yields coherent $O(N)$ Bragg peaks at $k = \log n$ ($S = 473.9$, $325.7$,
+$299.3$, $247.7$, $232.3$, $217.9$ for $n = 2, 12, 24, 4, 6, 48$, doubling within $2\%$
+between the $T < 2500$ half-census and the full census) over a small-$k$ mean of
+$0.082$ on $[0.02, 0.25]$. Dynamic programming in \texttt{primeleaf.slicing}
+verifies Proposition~\ref{prop:slicingprime} for all $2 \le n \le 30$ and produces
+Table~\ref{tab:slicing}.
+
+%======================================================================
 \section{The additive bridge: states, processes, and classical observables}
 \label{sec:bridge}
 
@@ -2214,258 +3091,80 @@ evaluates to a prime, which places the problem in the expression-cost frame of
 does not provide a shortcut.
 
 %======================================================================
-\section{Open problems}\label{sec:open}
+\section{Lean~4 formalization ledger}\label{app:lean}
 
-\begin{question}[Tree-zero distribution: across $\operatorname{Re} s = 1$ and beyond]
-\label{prob:zeros}
-Proposition~\ref{prop:dense} proves that the real parts of tree zeros are dense in
-$[1, \sigma^{*}]$, Theorem~\ref{thm:density} settles their asymptotic density in
-substrips of $\operatorname{Re} s > 1$, Corollary~\ref{cor:totaldensity} evaluates
-the total density $D(1) = 0.1436\dots$, and \S\ref{sec:critstrip} certifies seven
-branch points strictly inside the critical strip $\tfrac12 < \operatorname{Re} s < 1$
-up to height $100$. Remaining: (a) critical-strip asymptotics: determine the
-asymptotic counting function of solutions to $P(s) = \tfrac14$ in
-$\tfrac12 < \operatorname{Re} s \le 1$ (where almost periodicity fails and the
-Riemann zeros on $\operatorname{Re} s = \tfrac12$ govern \eqref{eq:Pcont}), and
-explore whether roots exist on other sheets or for $0 < \operatorname{Re} s < \tfrac12$;
-(b) upgrade $D(1)$ to a boundary count: is the number of zeros with
-$\operatorname{Re} s > 1$ and $0 < t \le T$ asymptotic to $D(1)\,T$, or does
-accumulation near $\operatorname{Re} s = 1$ add a correction? (c) prove the
-diffraction and correlation laws of \S\ref{sec:spacings}: compute analytically the
-limiting Bragg amplitudes $\lim_{T\to\infty} N(T)^{-1}\sum e^{i t_j \log n}$ and the
-full-strip number variance without box truncation; (d) a Lee--Yang-type question: is
-there a natural deformation of the gas for which the branch points align on a line?
-(e) the same program for the level sets $P(s) = c$, $0 < c < 1$, of which the tree
-zeros are $c = \tfrac14$ and the Boltzmann-gas poles $c = 1$: the fugacity of
-Remark~\ref{rem:fugacity} realizes the family $c = 1/(4z)$.
-\end{question}
+The algebraic, combinatorial, Hopf-theoretic, and differential-algebraic theorems of
+\S\ref{sec:quantum_loops} (together with foundational identities of
+\S\S\ref{sec:trees}--\ref{sec:square}) have been formally machine-checked in
+Lean~4~\cite{lean4} (toolchain \texttt{v4.36.0}, core \texttt{Init}/\texttt{Std} only,
+with no external library dependencies, \texttt{0} warnings, \texttt{0} \texttt{sorry},
+and \texttt{0} custom axioms). Across four self-contained modules in
+\texttt{lean/PrimeLeafLean/}, the library comprises $172$ formally proved theorems and
+lemmas; Table~\ref{tab:lean_ledger} maps each main result in the paper to its exact
+Lean~4 identifier. Running \texttt{cd lean \&\& lake build} reproduces the complete
+verification from scratch.
 
-\begin{question}[The cascade of the non-planar gas]\label{prob:cascade}
-The continuation
-\[
-Z_\cB(s) = 1 - \sqrt{1 - 2P(s) - Z_\cB(2s)}
-\]
-propagates each singularity of $Z_\cB$ at $s_0$ to potential singularities at
-$s_0/2, s_0/4, \dots$ and mixes them with those of $P$. Map this self-similar
-singularity structure; determine whether $Z_\cB$ has a natural boundary strictly to
-the right of $\operatorname{Re} s = 0$.
-\end{question}
-
-\begin{question}[Beyond the single-particle input]\label{prob:twovar}
-Every one-variable partition function of \S\ref{sec:zeta} is a functional of
-$P(s), P(2s), \dots$ Find a natural two-variable $Z_\cT(s,q)$ (weighting a shape
-statistic of the history) that is provably \emph{not} such a functional, and study its
-phase diagram in $(s,q)$.
-\end{question}
-
-\begin{question}[History-sensitive totient]\label{prob:totient}
-Construct $\varphi^{\mathrm{tree}}$ as in Remark~\ref{rem:functions} (a $\boxtimes$-recursion
-descending to $\varphi\circ N$ that separates some equal-shadow pair), ideally with an
-inclusion--exclusion interpretation over subtrees.
-\end{question}
-
-\begin{question}[The full expression calculus and slicing degeneracies]\label{prob:calculus}
-\S\ref{sec:bridge} lets processes act on states, \S\ref{sec:slicing} builds
-two-dimensional slicing histories modulo $(A^{T})^{T} = A$, and \S\ref{sec:cost}
-equips the two-sorted expression grammar with a cost. Two structural questions remain:
-first, develop the \emph{rewriting theory} of the expression calculus---treating
-distributivity as a directed rewrite rule (an evaluation step) rather than an
-equation, studying normal forms and confluence, and relating them to Loday's grove
-addition~\cite{loday,brunoyasaki}; second, determine the asymptotic growth and
-generating function of the involutive slicing degeneracy $g_{\mathrm{slice}}(n)$ of
-Proposition~\ref{prop:involution}.
-\end{question}
-
-\begin{question}[The addition dividend]\label{prob:cost}
-Determine the behavior of $\delta(n) = A(n) - \|n\|$ (\S\ref{sec:cost}). We have seen
-that $\delta$ is superadditive and unbounded ($\delta(55^{k}) \ge k$). Is
-$\delta \equiv 0$ on powers of two (equivalently, $\|2^k\| = 2k$)? What is its average
-order? Is $\|n\|$ computable in time polynomial in $\log n$? And the structured
-refinement: quantify the \emph{cost of remembering}, the minimal cost of an expression
-whose multiplicative skeleton is constrained to a fixed corner of the coarse-graining
-square.
-\end{question}
-
-\begin{question}[Axiomatics of the bridge]\label{prob:axioms}
-Characterize the pair $(\cG, \alpha)$ abstractly: for which ``clustering worlds'' does
-Theorem~\ref{thm:assoc} hold with exactly $\approx_a$, and is $(\cG,\alpha)$
-universal among them?
-\end{question}
-
-\section*{Acknowledgments}
-
-During the preparation of this work the author used multiple AI systems for drafting,
-computation, and verification. The author reviewed, edited, and verified all content
-and takes full responsibility for it. All quantitative claims are independently
-reproducible from the accompanying code (see the data availability statement).
-
-\section*{Data and code availability}
-
-All computations in this paper are reproducible from the open-source
-\texttt{primeleaf} Python package (v0.3.0) and scripts at
-\url{https://github.com/gbarbalinardo/primeleaf}, archived on Zenodo at
-\url{https://doi.org/10.5281/zenodo.21252898}. The repository includes the
-computed tree zeros to height $5000$, the certified critical-strip roots to height
-$100$, the density curve, the figure-generation scripts, and a test suite; the
-commands reproducing each part of Appendix~\ref{app:verification} are listed there.
-
-%======================================================================
-\appendix
-\section{Computational verification}\label{app:verification}
-
-All computations are reproducible from the accompanying \texttt{primeleaf} Python
-package (see the repository \texttt{README} for installation):
-\texttt{python -m primeleaf verify-combinatorics} reproduces the combinatorial
-checks below, \texttt{verify-zeta}, \texttt{constants}, and \texttt{thermodynamics}
-the identities, critical exponents, Delange constants, and equilibrium response
-curves, \texttt{verify-box} the argument-principle check, \texttt{slicing} the
-two-dimensional involutive slicing counts, and \texttt{census}, \texttt{dominance},
-\texttt{density}, \texttt{spacings}, and \texttt{diffraction} the branch-point
-census, dominance probabilities, spacings, and quasicrystal structure factor.
-
-\subsection{Combinatorial checks}
-
-For every $n \le 20000$: the closed formula of Proposition~\ref{prop:gT} agrees with a
-direct recursive enumeration $g_\cT(n) = [n \in \mathbb{P}] + \sum_{d \mid n,\, 1<d<n}
-g_\cT(d)\, g_\cT(n/d)$; the multinomial of Proposition~\ref{prop:gW} agrees with the
-first-letter recursion; and the unordered recursion of Proposition~\ref{prop:gB}
-reproduces the Wedderburn--Etherington numbers
-$1,1,1,2,3,6,11,23,46,98,207,451,983,2179$ at $n = 2^k$, $k \le 14$, as well as the
-hand-enumerated values $g_\cB(12)=2$, $g_\cB(24)=4$, $g_\cB(30)=3$. The original
-formula and program of OEIS entry A375120 used ordered pairs on the diagonal and
-first diverged from the unordered count at $n = 144$ ($42$ against the true $41$);
-following this comparison the entry was corrected in July 2026 and now lists the
-unordered counts to $n = 10000$ (Remark~\ref{rem:newseq}).
-
-\subsection{Analytic checks, constants, and Delange asymptotics}
-
-With $g_\cT(n)$, $g_\cB(n)$ enumerated for $n \le 20000$, partial sums of the
-Dirichlet series were compared with the closed/functional forms of
-Theorem~\ref{thm:funceq}:
-
-\begin{center}\small
-\begin{tabular}{@{}llll@{}}
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
 \toprule
-series & $s$ & partial sum vs.\ closed form & difference \\
+paper result & Lean~4 module & verified theorem identifier(s) \\
 \midrule
-$Z_\cT$ & $3$ & $0.225547637865\ldots$ vs.\ $0.225705704214\ldots$ & $-1.6\cdot10^{-4}$ (tail) \\
-$Z_\cT$ & $4$ & $0.084059063652\ldots$ vs.\ $0.084059066410\ldots$ & $-2.8\cdot10^{-9}$ \\
-$Z_\cT$ & $6$ & agreement & $-3.1\cdot10^{-18}$ \\
-$Z_\cB$ & $3$ & agreement & $-4.0\cdot10^{-7}$ \\
-$Z_\cB$ & $4$ & agreement & $-1.1\cdot10^{-11}$ \\
+Basic grammar, Catalan & \texttt{Basic.lean} &
+  \texttt{internals\_add\_one}, \texttt{val\_eq\_wordProd}, \\
+\quad \& fiber counts (\S\ref{sec:trees}) & &
+  \texttt{allShapes\_length}, \texttt{treesForWord\_length} \\
+Quotient diamond & \texttt{Bridge1\_Geometry.lean} &
+  \texttt{rotEquiv\_iff\_leafWord\_eq}, \\
+\quad (Thm.~\ref{thm:quotient_diamond}) & &
+  \texttt{swapEquiv\_iff\_canonBush\_eq}, \texttt{rotSwapEquiv\_iff\_perm} \\
+Feynman symmetry factor & \texttt{Bridge1\_Geometry.lean} &
+  \texttt{embeddings\_length\_eq\_pow\_asym}, \\
+\quad (Thm.~\ref{thm:feynman_sym}) & &
+  \texttt{feynman\_symmetry\_factor\_identity}, \\
+ & & \texttt{squarefree\_free\_gauge\_action} \\
+Chirality spectrum \& & \texttt{Bridge1\_Geometry.lean} &
+  \texttt{swapOp\_commutes\_subLaplacian}, \\
+\quad $+2$ gap (Thm.~\ref{thm:chirality_spectrum}) & &
+  \texttt{asymNode\_even\_eigenpair}, \texttt{symNode\_bose\_fermi\_splitting} \\
+Root-cut entanglement & \texttt{Bridge1\_Geometry.lean} &
+  \texttt{rootCut\_entanglement\_decomposition} \\
+\quad (Thm.~\ref{thm:entanglement}) & & \\
+Binary Connes--Kreimer & \texttt{Bridge2\_Hopf.lean} &
+  \texttt{binCut\_energy\_conservation}, \texttt{binCut\_coassociative}, \\
+\quad \& Liouville (Thm.~\ref{thm:hopf}) & &
+  \texttt{binCut\_distinguishes\_parenthesization}, \\
+ & & \texttt{liouville\_antipode\_convolution\_zero} \\
+Vertical-slice coalgebra & \texttt{Bridge2\_Hopf.lean} &
+  \texttt{splitTree\_word\_homomorphism}, \\
+\quad (Thm.~\ref{thm:hopf}) & &
+  \texttt{splitTree\_energy\_conservation}, \texttt{splitTree\_coassociative} \\
+Depth-redshift identity & \texttt{Bridge2\_Hopf.lean} &
+  \texttt{PTree.internalValProd\_eq\_leafDepthProd}, \\
+\quad (Thm.~\ref{thm:redshift}) & &
+  \texttt{PTree.propagator\_shift\_factorization} \\
+Loop expansion \& $1$-loop & \texttt{Bridge3\_Loops.lean} &
+  \texttt{loopCoeff\_zero\_eq\_catalan}, \texttt{loopCoeff\_vanish\_above\_diag}, \\
+\quad cancel (Thm.~\ref{thm:loop_expansion}) & &
+  \texttt{loopCoeff\_top\_eq\_factorial}, \texttt{one\_sub\_4X\_mul\_Z1}, \\
+ & & \texttt{loopCoeff\_one\_eq\_pow4} \\
+Coulomb--Whittaker & \texttt{Bridge3\_Loops.lean} &
+  \texttt{riccati\_coulomb\_whittaker\_linearization}, \\
+\quad (Thm.~\ref{thm:whittaker}) & &
+  \texttt{laguerre\_whittaker\_exact\_ladder} \\
+$1/N$ Pauli-stack ladder & \texttt{Bridge3\_Loops.lean} &
+  \texttt{quantized\_N1\_exact\_collapse}, \texttt{quantized\_N2\_exact\_word\_pole}, \\
+\quad (Thm.~\ref{thm:pauli_stack}) & &
+  \texttt{pauliQR\_derivs}, \texttt{laguerre\_sfraction\_riccati\_wronskian} \\
 \bottomrule
 \end{tabular}
-\end{center}
-
-\noindent
-the residual differences being exactly the truncation tails expected from the critical
-exponents. Constants (via \texttt{mpmath.primezeta} at 25--30 significant digits):
-\[
-\begin{aligned}
-\sigma^{*} &= 2.59738512713467162\dots, &\quad P'(\sigma^{*}) &= -0.230054805474\dots,\\
-\sigma_\cB &= 1.98847685180090810\dots, &\quad Z_\cB(\sigma_\cB) &= 1\ (\text{verified to } 10^{-6}),\\
-\sigma_\cW &= 1.39943332872633032\dots, &\quad P'(\sigma_\cW) &= -1.73115620186\dots,\\
-\rho_{\text{Kalm\'ar}} &= 1.72864723899818362\dots, &\quad P(2) &= 0.45224742004106550\dots
-\end{aligned}
-\]
-For Theorem~\ref{thm:delange}, the Delange leading constants evaluate to
-\[
-c_\cW = 0.412773237094\dots, \qquad
-c_\cT = 0.0520924007915\dots, \qquad
-c_\cB = 0.151802282202\dots
-\]
-Comparing against brute-force sums up to $x = 200000$ gives the ratios
-\begin{align*}
-\frac{\sum_{n\le x} g_\cW(n)}{c_\cW x^{\sigma_\cW}} &= 1.0006, \\
-\frac{\sum_{n\le x} g_\cT(n)\log n}{c_\cT x^{\sigma^{*}}(\log x)^{-1/2}} &= 1.0458
-  \quad\text{(raw sum ratio $1.0822$)}, \\
-\frac{\sum_{n\le x} g_\cB(n)\log n}{c_\cB x^{\sigma_\cB}(\log x)^{-1/2}} &= 1.0797
-  \quad\text{(raw sum ratio $1.1299$)},
-\end{align*}
-consistent with the expected $O(1/\log x)$ subleading
-corrections ($\log 200000 \approx 12.21$).
-
-For the classical bootstrap of Remark~\ref{rem:bootstrap} on the prime spectrum:
-Boltzmann counting, $P(\beta_H) = 2\log2 - 1$, gives
-$\beta_H = 2.14875116590273\dots$; Bose counting, solving
-$P(s) + 2\sum_{k\ge2} G(ks)/k = 2\log 2 - 1$ with $G$ computed by the
-argument-doubling cascade, gives $\beta_H = 2.30723145510135\dots$ with
-$G(\beta_H) = 0.6646652572\dots$
-
-\subsection{Tree zeros}
-
-The zeros of Table~\ref{tab:zeros} were located by a grid scan of
-$|P_{\le 20000}(s) - \tfrac14|$ (truncated prime sum, step $0.02$) over
-$[1.40, 2.70] \times [0.3, 50]$, followed by Newton polishing on the full
-$\texttt{primezeta}$ at 20 significant digits; each reported zero satisfies
-$|P(s) - \tfrac14| < 10^{-15}$. Direct contour integration of the argument principle
-$\frac{1}{2\pi i}\oint \frac{P'(s)}{P(s)-\tfrac14}\,ds$ around the boundary of
-$[1.26, 2.72] \times [0.3, 50]$ (\texttt{python -m primeleaf verify-box}) returns
-$5.000000000000001$, certifying that the five entries of Table~\ref{tab:zeros}
-exhaust all branch points in that rectangle. Extending the argument-principle
-certification across $\operatorname{Re} s = 1$ using the continuous horizontal
-M\"obius continuation (\texttt{primeleaf.zeros.prime\_zeta\_continued}) on
-$[0.55, 1.26] \times [0.3, 100]$ returns exact integer winding counts
-$2, 1, 3, 4$ across the four $25$-unit height bands ($10$ roots total, stored in
-\texttt{data/critical\_strip\_t100.txt} and listed in Table~\ref{tab:critstrip}),
-all polished to residuals below $10^{-15}$.
-
-\subsection{Zero census, density curve, and spacings}
-
-\emph{Census} (\S\ref{sec:density}, \S\ref{sec:spacings}, command
-\texttt{python -m primeleaf census}). The scan covers the interior-certified box
-$[1.26, 2.72] \times [0.3, 5000]$ with primes up to $2 \times 10^5$ (grid
-$0.02 \times 0.05$, seed threshold $0.09$, Newton polish on the full
-\texttt{primezeta} at 18 significant digits, residuals below $10^{-14}$): $595$
-branch points, real parts in $(1.2615,\, 2.5679)$, all below $\sigma^{*}$, listed in
-\texttt{data/zeros\_t5000.txt}. (The original scan started at $\sigma = 1.25$ without
-one-step boundary padding, so $[1.26, 2.72]$ is the interior-certified window; a
-padded re-check of $[1.25, 1.26) \times [0.3, 5000]$ locates one additional branch
-point at $1.25435155 + 4642.048578\,i$, matching the expected strip count.) The mean
-spacing is $8.3905$ against $2\pi/\log 2 = 9.0647$. The figures are produced by
-\texttt{scripts/make\_figures.py}.
-
-\emph{Density curve} (command \texttt{python -m primeleaf density}). Dominance
-probabilities from $10^6$ random-phase samples over the primes up to $2 \times 10^4$,
-for the first $200$ primes, with an analytic tail
-$\frac{1}{2\pi}\sum_{p > p_0}(\log p)\,\pi p^{-2\sigma} f_{\mathrm{loc}}$ (the tail
-never exceeds $0.001$):
-\[
-\begin{array}{c|cccccccc}
-\sigma & 1.30 & 1.26 & 1.20 & 1.10 & 1.05 & 1.02 & 1.01 & 1.00 \\ \hline
-D(\sigma) & 0.1162 & 0.1188 & 0.1223 & 0.1314 & 0.1372 & 0.1406 & 0.1421 & 0.1435
-\end{array}
-\]
-with, at $\sigma = 1.30$, $q_2 = 0.623$, $q_3 = 0.148$, $q_5 = 0.042$, $q_7 = 0.017$.
-The total density $D(1)$ was pinned by four independent seeds ($1.5 \times 10^6$
-samples each): $0.14363, 0.14341, 0.14367, 0.14352$, mean $0.14356$, standard
-deviation $0.00010$; we quote $D(1) = 0.1436$. Against the $T = 5000$ census,
-$5000 \cdot D(1.26) = 594.2$ matches the $595$ branch points in $[1.26, 2.72]$ to
-$0.14\%$, and $5000 \cdot D(1.30) = 581.2$ matches the $583$ branch points with
-$\operatorname{Re} s \ge 1.30$ to $0.31\%$; at $T = 500$, $500 \cdot D(1.30) = 58.1$
-matches the $59$ found in the earlier dedicated $t \le 500$ census.
-
-\emph{Spacings} (\S\ref{sec:spacings}, command \texttt{python -m primeleaf spacings}).
-From the $595$ ordinates, normalized to unit mean: coefficient of variation of the
-raw gaps $0.2585$ (GUE: $0.422$; Poisson: $1$); smallest normalized gap $0.0948$ (the
-pair $t = 3724.43,\ 3725.23$, at real parts $1.513$ and $1.358$); fraction below
-$s = \tfrac12$ equal to $0.0808$ (GUE: $0.112$; Poisson: $0.393$); number variance
-estimated on overlapping windows of length $L$ with step $L/4$:
-$\Sigma^2(1) = 0.198$, $\Sigma^2(2) = 0.268$, $\Sigma^2(5) = 0.572$,
-$\Sigma^2(10) = 0.701$, $\Sigma^2(20) = 1.061$, compared against exact GUE values
-$(0.344, 0.416, 0.509, 0.579, 0.650)$ and Poisson $(1, 2, 5, 10, 20)$. With $595$
-branch points and a census box truncated at $\operatorname{Re} s = 1.26$, these
-long-range variance figures are preliminary.
-
-\emph{Diffraction and slicing} (\S\ref{sec:spacings}, \S\ref{sec:slicing}, commands
-\texttt{python -m primeleaf diffraction} and \texttt{python -m primeleaf slicing}).
-The static structure factor $S(k) = \frac{1}{N}|\sum_j e^{ikt_j}|^2$ over the $595$
-ordinates yields coherent $O(N)$ Bragg peaks at $k = \log n$ ($S = 473.9$, $325.7$,
-$299.3$, $247.7$, $232.3$, $217.9$ for $n = 2, 12, 24, 4, 6, 48$, doubling within $2\%$
-between the $T < 2500$ half-census and the full census) over a small-$k$ mean of
-$0.082$ on $[0.02, 0.25]$. Dynamic programming in \texttt{primeleaf.slicing}
-verifies Proposition~\ref{prop:slicingprime} for all $2 \le n \le 30$ and produces
-Table~\ref{tab:slicing}.
+\caption{Machine-verified Lean~4 formalization ledger (\texttt{lean/PrimeLeafLean/}).
+Every listed theorem depends solely on standard Lean~4 axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) with zero
+\texttt{sorry}.}
+\label{tab:lean_ledger}
+\end{table}
 
 %======================================================================
 \begin{thebibliography}{99}
@@ -2479,6 +3178,11 @@ Ann. of Math. \textbf{160} (2004), 781--793.
 J.~Ambj\o rn, B.~Durhuus, and T.~Jonsson,
 \emph{Quantum Geometry: A Statistical Field Theory Approach},
 Cambridge University Press, 1997.
+
+\bibitem{atas2013}
+Y.~Y.~Atas, E.~Bogomolny, O.~Giraud, and G.~Roux,
+\emph{Distribution of the ratio of consecutive level spacings in random matrix ensembles},
+Phys. Rev. Lett. \textbf{110} (2013), 084101.
 
 \bibitem{bach}
 E.~Bach,
@@ -2547,6 +3251,11 @@ L.~Chen, Z.~Lu, I.~C.~Oliveira, H.~Ren, and R.~Santhanam,
 J. ACM \textbf{73} (2026), no.~2; conference version in Proc. 64th IEEE FOCS, 2023;
 arXiv:2305.15140.
 
+\bibitem{conneskreimer}
+A.~Connes and D.~Kreimer,
+\emph{Hopf algebras, renormalization and noncommutative geometry},
+Comm. Math. Phys. \textbf{199} (1998), 203--242.
+
 \bibitem{cramer}
 H.~Cram\'er,
 \emph{On the order of magnitude of the difference between consecutive prime numbers},
@@ -2567,6 +3276,12 @@ M.~Del\'eglise, M.-O.~Hernane, and J.-L.~Nicolas,
 \emph{Grandes valeurs et nombres champions de la fonction arithm\'etique de Kalm\'ar},
 J. Number Theory \textbf{128} (2008), no.~6, 1676--1716.
 
+\bibitem{lean4}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean~4 theorem prover and programming language},
+in: A.~Platzer and G.~Sutcliffe (eds.), Automated Deduction -- CADE~28,
+Lecture Notes in Computer Science \textbf{12699}, Springer, 2021, pp.~625--635.
+
 \bibitem{erdoskac}
 P.~Erd\H{o}s and M.~Kac,
 \emph{The Gaussian law of errors in the theory of additive number theoretic functions},
@@ -2577,6 +3292,11 @@ M.~E.~Fisher,
 \emph{The nature of critical points},
 in: W.~E.~Brittin (ed.), Lectures in Theoretical Physics, vol.~VII~C,
 University of Colorado Press, Boulder, 1965, pp.~1--159.
+
+\bibitem{flajolet1980}
+P.~Flajolet,
+\emph{Combinatorial aspects of continued fractions},
+Discrete Math. \textbf{32} (1980), no.~2, 125--161.
 
 \bibitem{flajoletodlyzko}
 P.~Flajolet and A.~Odlyzko,

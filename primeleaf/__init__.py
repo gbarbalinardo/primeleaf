@@ -30,7 +30,7 @@ from primeleaf.degeneracy import entropy, g_bush, g_tree, g_word, omega
 from primeleaf.primes import divisors, factorize, is_prime, primes_up_to
 from primeleaf.slicing import slicing_counts_prime_bars, slicing_counts_unit
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "__version__",

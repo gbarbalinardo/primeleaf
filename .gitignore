@@ -25,3 +25,6 @@ g_values.txt
 submission/
 uv.lock
 drafts/
+
+# Lean 4 build cache
+lean/.lake/

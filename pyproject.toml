@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "primeleaf"
-version = "0.3.0"
-description = "Computational companion to 'Prime-Leaf Tree Theory: arithmetic as the statistical mechanics of multiplication histories'"
+version = "0.4.0"
+description = "Computational companion to 'Prime-Leaf Tree Theory: Statistical mechanics, quantum fiber dynamics, and loop quantization of prime constructions'"
 readme = "README.md"
-authors = [{ name = "Giuseppe Barbalinardo" }]
+authors = [{ name = "Giuseppe Barbalinardo", email = "giuseppe@dvnclabs.com" }]
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"

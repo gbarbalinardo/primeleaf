@@ -22,10 +22,11 @@ has zero residual configurational entropy.
 
 ```
 paper/            the paper (LaTeX + PDF), its figures, and notes
-  figures/        generated figures (make with scripts/make_figures.py)
-  notes/          the original informal recap and the earlier math-first draft
-primeleaf/        Python package (v0.3.0): every computation in Appendix A
-scripts/          make_figures.py (regenerates the paper's seven figures)
+  figures/        generated vector PDF figures
+  notes/          the original informal recap and earlier drafts
+primeleaf/        Python package (v0.4.0): every computation in Appendix A
+lean/             self-contained zero-sorry Lean 4 formalization (172 theorems/lemmas, Appendix D)
+scripts/          make_figures.py and make_new_figures.py (regenerates all paper figures)
 tests/            fast pytest suite (35 tests; full census is marked slow)
 data/             computed artifacts (595 branch points to t = 5000, 10 certified critical-strip roots to t = 100, density curve)
 ```
